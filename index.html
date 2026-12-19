@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>NOVA MOTORS レンタカー予約</title>
+<title>NOVA MOTORS カーリース予約</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -202,9 +202,9 @@ footer{border-top:1px solid var(--linesoft);margin-top:44px;padding:26px 0 10px;
 </div>
 </div>
 <div class="wrap hero-copy" style="width:100%">
-<h1>レンタカー<span class="goldtext">予約</span></h1>
+<h1>カーリース<span class="goldtext">予約</span></h1>
 <div class="rule"></div>
-<p>高級車・最新車で、いつものドライブを特別に。車種と日時を選んで免責同意書に同意すると、予約申込文をコピーできます。そのままスタッフへ送ってください。</p>
+<p>高級車・最新車で、いつものドライブを特別に。車種と契約プランを選んで免責同意書に同意すると、予約申込文をコピーできます。そのままスタッフへ送ってください。</p>
 <a class="cta" href="#reserve">車種を選んで予約する ↓</a>
 </div>
 </div>
@@ -213,14 +213,14 @@ footer{border-top:1px solid var(--linesoft);margin-top:44px;padding:26px 0 10px;
 <main class="wrap">
 <div class="notice-banner" id="noticeBanner" role="status" hidden></div>
 <div class="steps" aria-label="予約の流れ">
-<div class="step"><b><i class="stepnum">1</i>車種と日時を選ぶ</b><p>乗りたい車と、利用開始・返却の日時を選びます。</p></div>
+<div class="step"><b><i class="stepnum">1</i>車種とプランを選ぶ</b><p>乗りたい車と契約期間（30・60・90日）を選びます。利用開始日はスタッフと相談して決めます。</p></div>
 <div class="step"><b><i class="stepnum">2</i>プランと同意書を確認</b><p>契約・保険プランを選び、免責同意書に同意します。</p></div>
 <div class="step"><b><i class="stepnum">3</i>予約文をコピーして送る</b><p>生成された予約文をコピーして、ゲーム内チャット／DMでスタッフへ送ります。確定はスタッフの返信後です。</p></div>
 </div>
 
 <section id="reserve">
 <h2>予約する</h2>
-<p class="lead">料金はすべてゲーム内通貨での目安です。車種・料金・各プランは仮設定のため、実際の貸し出し可否と最終料金はスタッフの返信で確定します。実名・住所・電話番号・メールアドレスなど現実の個人情報の入力は不要です。</p>
+<p class="lead">料金はすべてゲーム内通貨での目安です。車種・料金・各プランは仮設定のため、実際のリース可否と最終料金はスタッフの返信で確定します。利用開始日・支払い日はスタッフと相談して決めます。実名・住所・電話番号・メールアドレスなど現実の個人情報の入力は不要です。</p>
 
 <div class="reserve-grid">
 <div>
@@ -230,7 +230,7 @@ footer{border-top:1px solid var(--linesoft);margin-top:44px;padding:26px 0 10px;
 </div>
 
 <div class="field">
-<h3 class="field-title"><i class="field-num">2</i><span id="title-user">ユーザー名と予約日時</span></h3>
+<h3 class="field-title"><i class="field-num">2</i><span id="title-user">ユーザー名</span></h3>
 <label class="flabel" for="username">CPM2のユーザー名</label>
 <input type="text" id="username" maxlength="30" placeholder="例：MarisaChan" autocomplete="off">
 <p class="hint">ゲーム内のユーザー名だけを入れてください。免責同意書の署名欄にも自動で入ります。</p>
@@ -255,42 +255,14 @@ footer{border-top:1px solid var(--linesoft);margin-top:44px;padding:26px 0 10px;
 </div>
 
 <div class="field">
-<h3 class="field-title"><i class="field-num">4</i><span id="title-period">利用開始・返却日時</span></h3>
-<p class="subhead">利用開始</p>
-<div class="row2">
-<div>
-<label class="flabel" for="pickDate">利用開始日</label>
-<input type="date" id="pickDate">
-</div>
-<div>
-<label class="flabel" for="pickTime">利用開始時刻（30分単位）</label>
-<select id="pickTime" class="timesel"></select>
-</div>
-</div>
-<div class="spacer"></div>
-<p class="subhead">返却</p>
-<div class="row2">
-<div>
-<label class="flabel" for="returnDate">返却日</label>
-<input type="date" id="returnDate">
-</div>
-<div>
-<label class="flabel" for="returnTime">返却時刻（30分単位）</label>
-<select id="returnTime" class="timesel"></select>
-</div>
-</div>
-<p class="hint" id="periodHint"></p>
-</div>
-
-<div class="field">
-<h3 class="field-title"><i class="field-num">5</i><span id="title-insurances">保険プランを選ぶ</span></h3>
+<h3 class="field-title"><i class="field-num">4</i><span id="title-insurances">保険プランを選ぶ</span></h3>
 <div class="pills" id="insurances" role="group" aria-label="保険プラン"></div>
 <p class="hint" id="insuranceHint"></p>
-<p class="hint">保険料は月額の仮設定です。短期契約では日割りで目安を計算します（仮設定／要確認）。</p>
+<p class="hint">保険料は月額です。契約期間（30・60・90日）に応じて計算します（仮設定／要確認）。</p>
 </div>
 
 <div class="field">
-<h3 class="field-title"><i class="field-num">6</i><span id="title-extras">オプションと受け渡し</span></h3>
+<h3 class="field-title"><i class="field-num">5</i><span id="title-extras">オプションと受け渡し</span></h3>
 <div class="extras" id="extras"></div>
 <div class="spacer"></div>
 <label class="flabel" for="place">受け渡し場所</label>
@@ -303,25 +275,10 @@ footer{border-top:1px solid var(--linesoft);margin-top:44px;padding:26px 0 10px;
 <input type="text" id="memo" maxlength="80" placeholder="例：ボディカラーは黒希望、集合は21時ごろ">
 </div>
 
-<div class="field">
-<h3 class="field-title"><i class="field-num">7</i><span id="title-payment">支払い日時（契約開始日）</span></h3>
-<div class="row2">
-<div>
-<label class="flabel" for="payDate">支払い日（契約開始日）</label>
-<input type="date" id="payDate">
-</div>
-<div>
-<label class="flabel" for="payTime">支払い時刻（30分単位）</label>
-<select id="payTime" class="timesel"></select>
-</div>
-</div>
-<p class="hint">ゲーム内通貨でのお支払い予定日時です。初期値は利用開始日時と同じにしています。</p>
-</div>
-
 <div id="customFields"></div>
 
 <div class="field">
-<h3 class="field-title"><i class="field-num" id="agreeNum">8</i><span id="agreeHeading">免責同意書</span></h3>
+<h3 class="field-title"><i class="field-num" id="agreeNum">6</i><span id="agreeHeading">免責同意書</span></h3>
 <div class="agree-box">
 <p>事故・破損時の自己負担、距離超過、無断延長、返却遅延、禁止行為、返却時の査定方法などをまとめた、ゲーム内趣味契約用の同意書です。内容を読んで同意すると、予約申込文が生成されます。</p>
 <button class="readbtn" id="readAgree" type="button">免責同意書を読む</button>
@@ -353,10 +310,10 @@ footer{border-top:1px solid var(--linesoft);margin-top:44px;padding:26px 0 10px;
 
 <section>
 <h2>ご利用案内</h2>
-<p class="lead">ゲーム内での貸し出しを想定したルールです。詳しくは免責同意書とスタッフへの相談でご確認ください。</p>
+<p class="lead">ゲーム内でのカーリースを想定したルールです。詳しくは免責同意書とスタッフへの相談でご確認ください。</p>
 <div class="notes">
 <div class="note-item"><b>予約の確定</b><p>申込文を送った時点ではまだ確定ではありません。スタッフから「予約確定」の返信があって初めて成立します。</p></div>
-<div class="note-item"><b>受け渡し</b><p>利用開始時刻に受け渡し場所で合流し、車両をお渡しします。遅れそうなときは事前に一言ください。</p></div>
+<div class="note-item"><b>受け渡し</b><p>利用開始日時はスタッフと相談して決め、決めた日時に受け渡し場所で合流して車両をお渡しします。遅れそうなときは事前に一言ください。</p></div>
 <div class="note-item"><b>事故・破損</b><p>ぶつけてしまったら、その場でスタッフへ連絡してください。自己負担の割合は保険プランで変わります。</p></div>
 <div class="note-item"><b>延長・キャンセル</b><p>延長は返却予定の前までに相談を。キャンセルは利用開始前までに連絡すれば料金はかかりません。</p></div>
 </div>
@@ -366,7 +323,7 @@ footer{border-top:1px solid var(--linesoft);margin-top:44px;padding:26px 0 10px;
 <footer>
 <div class="wrap">
 <span class="wordmark footer-mark">NOVA <span>MOTORS</span></span>
-本ページは Car Parking Multiplayer 2 内で楽しむ趣味用の架空サービスです。実在の企業・レンタカーサービスとは関係ありません。実際の予約・決済は行われません。
+本ページは Car Parking Multiplayer 2 内で楽しむ趣味用の架空サービスです。実在の企業・カーリースサービスとは関係ありません。実際の予約・決済は行われません。
 <br><button class="staff-login" id="staffLoginBtn" type="button">STAFF LOGIN</button>
 </div>
 </footer>
@@ -424,15 +381,15 @@ cars: [
 { id:"lambo", cls:"SUPER CAR", name:"ランボルギーニ ウラカン", spec:"スーパーカー ・ 2名 ・ 特別な日用", price:90000, status:"available"}
 ],
 plans: [
-{ id:"spot", label:"スポット", days:1, rate:1.0, note:"1日〜 ・ 基本料金", desc:"1日から借りられる基本プランです。選ぶと返却予定が利用開始の翌日に設定されます。"},
-{ id:"weekly", label:"ウィークリー", days:7, rate:0.8, note:"1週間 ・ 20%OFF", desc:"1週間プランです。基本料金が20%OFFになり、返却予定が利用開始の7日後に設定されます。"},
-{ id:"monthly", label:"マンスリー", days:30, rate:0.6, note:"1ヶ月 ・ 40%OFF", desc:"1ヶ月プランです。基本料金が40%OFFになり、返却予定が利用開始の30日後に設定されます。"},
-{ id:"lease", label:"長期リース", days:90, rate:0.45, note:"3ヶ月 ・ 55%OFF", desc:"3ヶ月の長期リースです。基本料金が55%OFFになり、返却予定が利用開始の90日後に設定されます。"}
+{ id:"m1", label:"1ヶ月プラン", days:30, rate:0.6, note:"30日間 ・ 40%OFF", desc:"30日間のカーリースプランです。基本料金が40%OFFになります。利用開始日はスタッフと相談して決めます。"},
+{ id:"m2", label:"2ヶ月プラン", days:60, rate:0.5, note:"60日間 ・ 50%OFF", desc:"60日間のカーリースプランです。基本料金が50%OFFになります。利用開始日はスタッフと相談して決めます。"},
+{ id:"m3", label:"3ヶ月プラン", days:90, rate:0.45, note:"90日間 ・ 55%OFF", desc:"90日間のカーリースプランです。基本料金が55%OFFになります。利用開始日はスタッフと相談して決めます。"}
 ],
 insurances: [
-{ id:"p1", label:"プラン1", monthly:0, note:"基本料金込み ・ 自己負担80%", desc:"プラン1：基本料金込み。事故時の修理費の自己負担は80％です。"},
-{ id:"p2", label:"プラン2", monthly:50000, note:"月5万円 ・ 自己負担40%", desc:"プラン2：月5万円。事故時の自己負担40％、距離超過料金1,000円引きです。"},
-{ id:"p3", label:"プラン3", monthly:150000, note:"月15万円 ・ 自己負担0%", desc:"プラン3：月15万円。事故時の自己負担0％、走行距離+10km（1契約1回）です。"}
+{ id:"light", label:"ライトパック", monthly:0, note:"基本補償・自己負担80％", desc:"ライトパック（提携保険会社）：基本料金込み。事故時の修理費の自己負担は80％です。"},
+{ id:"standard", label:"スタンダードパック", monthly:50000, note:"充実補償・自己負担40％", desc:"スタンダードパック（提携保険会社）：月5万円。事故時の自己負担40％、距離超過料金1,000円引きです。"},
+{ id:"premium", label:"プレミアムパック", monthly:150000, note:"最大補償・自己負担0％", desc:"プレミアムパック（提携保険会社）：月15万円。事故時の自己負担0％、走行距離+10km（1契約1回）です。"},
+{ id:"nova-plus", label:"NOVAプラス", monthly:0, note:"自社保険・優先サポート付き", desc:"NOVAプラス（自社保険）：NOVA MOTORS独自の補償で、事故時の優先サポート付きです。料金は仮設定です。"}
 ],
 extras: [
 { id:"delivery", label:"希望地点へ配車", fee:10000},
@@ -443,17 +400,15 @@ extras: [
 places: ["マクド", "希望地点（要相談）"],
 titles: {
 cars: "車種を選ぶ",
-user: "ユーザー名と予約日時",
+user: "ユーザー名",
 plans: "契約プランを選ぶ",
-period: "利用開始・返却日時",
 insurances: "保険プランを選ぶ",
-extras: "オプションと受け渡し",
-payment: "支払い日時（契約開始日）"
+extras: "オプションと受け渡し"
 },
 customFields: [],
 agreement: {
 title: "NOVA MOTORS 免責同意書",
-body: "第1条（契約の性質）\n本同意書は、ゲーム内カーリース会社「NOVA MOTORS」の趣味用レンタカー貸し出しに関する取り決めです。料金はすべてゲーム内通貨で支払うものとし、現実のお金・個人情報は一切扱いません。予約は、申込文へのスタッフの「予約確定」の返信をもって成立します。\n\n第2条（事故・破損と自己負担）\n貸出期間中に事故・接触・破損が発生した場合は、その場でスタッフへ連絡してください。修理費の自己負担割合は保険プランにより、プラン1は80％、プラン2は40％、プラン3は0％を仮設定とします。連絡のないまま返却された破損は、査定時に発見された時点で自己負担の対象となります。\n\n第3条（走行距離と距離超過）\n走行距離の目安は1日あたり100km（仮設定）とします。超過した場合は距離超過料金が発生します。保険プラン2では距離超過料金が1,000円引き、プラン3では1契約につき1回、走行距離が+10kmされます。\n\n第4条（無断延長・返却遅延）\n延長を希望する場合は、返却予定時刻の前までにスタッフへ相談してください。無断延長・返却遅延があった場合は、遅延時間に応じた追加料金（仮設定）が発生する場合があります。連絡が取れない状態が続く場合、次回以降の貸し出しをお断りすることがあります。\n\n第5条（禁止行為）\n車両の無断転貸・売却、スタッフに無断での改造やバイナル・カラーの変更、故意の破損、他のプレイヤーへの迷惑行為への使用は禁止します。禁止行為が確認された場合、契約は即時終了となり、修理・原状回復の費用は自己負担となります。\n\n第6条（返却時の査定方法）\n返却時はスタッフと一緒に車両の状態（傷・破損・燃料）と走行距離を確認します。貸出時と返却時のスクリーンショットを残す場合があります。査定結果に納得できない場合は、その場でスタッフと相談してください。\n\n第7条（キャンセル）\n貸出開始前までに連絡いただければ、キャンセル料金はかかりません。無断キャンセルが続く場合、次回以降の予約をお断りすることがあります。\n\n第8条（その他）\n車種・料金・各プランの内容は仮設定であり、スタッフの確認により変更される場合があります。本同意書の内容は、ゲームを楽しむための目安として、双方が気持ちよく遊べるよう運用します。",
+body: "第1条（契約の性質）\n本同意書は、ゲーム内カーリース会社「NOVA MOTORS」の趣味用カーリースに関する取り決めです。料金はすべてゲーム内通貨で支払うものとし、現実のお金・個人情報は一切扱いません。予約は、申込文へのスタッフの「予約確定」の返信をもって成立します。\n\n第2条（事故・破損と自己負担）\n契約期間中に事故・接触・破損が発生した場合は、その場でスタッフへ連絡してください。修理費の自己負担割合は保険プランにより、ライトパックは80％、スタンダードパックは40％、プレミアムパックは0％を仮設定とし、NOVAプラスは自社保険として優先サポートを行います。連絡のないまま返却された破損は、査定時に発見された時点で自己負担の対象となります。\n\n第3条（走行距離と距離超過）\n走行距離の目安は1日あたり100km（仮設定）とします。超過した場合は距離超過料金が発生します。スタンダードパックでは距離超過料金が1,000円引き、プレミアムパックでは1契約につき1回、走行距離が+10kmされます。\n\n第4条（無断延長・返却遅延）\n延長を希望する場合は、返却予定時刻の前までにスタッフへ相談してください。無断延長・返却遅延があった場合は、遅延時間に応じた追加料金（仮設定）が発生する場合があります。連絡が取れない状態が続く場合、次回以降の貸し出しをお断りすることがあります。\n\n第5条（禁止行為）\n車両の無断転貸・売却、スタッフに無断での改造やバイナル・カラーの変更、故意の破損、他のプレイヤーへの迷惑行為への使用は禁止します。禁止行為が確認された場合、契約は即時終了となり、修理・原状回復の費用は自己負担となります。\n\n第6条（返却時の査定方法）\n返却時はスタッフと一緒に車両の状態（傷・破損・燃料）と走行距離を確認します。受け渡し時と返却時のスクリーンショットを残す場合があります。査定結果に納得できない場合は、その場でスタッフと相談してください。\n\n第7条（キャンセル）\n利用開始前までに連絡いただければ、キャンセル料金はかかりません。無断キャンセルが続く場合、次回以降の予約をお断りすることがあります。\n\n第8条（その他）\n車種・料金・各プランの内容は仮設定であり、スタッフの確認により変更される場合があります。本同意書の内容は、ゲームを楽しむための目安として、双方が気持ちよく遊べるよう運用します。",
 version: "v1",
 updatedAt: ""
 }
@@ -465,7 +420,7 @@ var CONFIG = cloneConfig(DEFAULT_CONFIG);
 var CARS = CONFIG.cars, PLANS = CONFIG.plans, INSURANCES = CONFIG.insurances, EXTRAS = CONFIG.extras;
 var CAR_STATUS_LABEL = { available:"受付中", rented:"貸出中", maintenance:"整備中", hidden:"非表示" };
 
-var state = { car:"m5", plan:"weekly", insurance:"p2", extras:{}, custom:{}, payTouched:false};
+var state = { car:"m5", plan:"m1", insurance:"standard", extras:{}, custom:{}};
 var configReady = !APPS_SCRIPT_ENDPOINT;
 var agreementConfirmed = false;
 var USER_STORAGE_KEY = "novaMotorsUser";
@@ -477,11 +432,6 @@ function findOrNull(list,id){ for(var i=0;i<list.length;i++) if(list[i].id===id)
 function pad(n){ return String(n).padStart(2,"0");}
 function toISODate(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate());}
 function fmtDate(d){ return new Intl.DateTimeFormat("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"short"}).format(d);}
-function dateTime(dateId,timeId){
-var v = $(dateId).value;
-if(!v) return null;
-return new Date(v + "T" + $(timeId).value + ":00");
-}
 function fmtDT(dt){ return fmtDate(dt) + " " + pad(dt.getHours()) + ":" + pad(dt.getMinutes());}
 function escapeHtml(s){
 return String(s == null ? "" : s)
@@ -628,7 +578,6 @@ return avail.length ? avail[0] : null;
 function applyConfig(raw){
 var cfg = sanitizeClientConfig(raw);
 if(!cfg) return false;
-var oldPlanId = state.plan;
 var oldAgreement = CONFIG.agreement || {};
 var agreementChanged =
 oldAgreement.title !== cfg.agreement.title ||
@@ -642,7 +591,6 @@ var banner = $("noticeBanner");
 if(cfg.notice){ banner.textContent = cfg.notice; banner.hidden = false; }
 else { banner.textContent = ""; banner.hidden = true; }
 renderAll();
-if(state.plan !== oldPlanId) setReturnFromPlan();
 update();
 return true;
 }
@@ -676,36 +624,6 @@ script.src = APPS_SCRIPT_ENDPOINT +
 document.head.appendChild(script);
 setTimeout(function(){ cleanup(); fallbackToDefaults(); }, 10000);
 }
-
-/* --- time selects: 30分単位 --- */
-Array.prototype.forEach.call(document.querySelectorAll(".timesel"), function(sel){
-for(var h=0;h<24;h++){
-["00","30"].forEach(function(m){
-var o=document.createElement("option");
-o.value=o.textContent=pad(h)+":"+m;
-sel.appendChild(o);
-});
-}
-});
-
-/* --- defaults --- */
-var tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
-$("pickDate").value = toISODate(tomorrow);
-$("pickTime").value = "20:00";
-$("payDate").value = toISODate(tomorrow);
-$("payTime").value = "20:00";
-$("returnTime").value = "20:00";
-
-function setReturnFromPlan(){
-var plan = find(PLANS, state.plan);
-if(!plan) return;
-var pick = dateTime("pickDate","pickTime");
-if(!pick) return;
-var ret = new Date(pick); ret.setDate(ret.getDate() + plan.days);
-$("returnDate").value = toISODate(ret);
-$("returnTime").value = $("pickTime").value;
-}
-setReturnFromPlan();
 
 /* --- build controls（設定変更のたびに作り直す） --- */
 function syncPressed(el,id){
@@ -845,11 +763,10 @@ return (CONFIG.customFields && Array.isArray(CONFIG.customFields)) ? CONFIG.cust
 }
 function roleDefaultDateTime(role){
 var now = new Date();
-if(role === "pickup") return { date:$("pickDate").value, time:$("pickTime").value };
-if(role === "return") return { date:$("returnDate").value, time:$("returnTime").value };
-if(role === "payment") return { date:$("payDate").value, time:$("payTime").value };
 if(role === "reservation") return { date:toISODate(now), time:pad(now.getHours()) + ":" + (now.getMinutes() < 30 ? "00" : "30") };
-return { date:"", time:"20:00" };
+var d = new Date(now);
+d.setDate(d.getDate() + (role === "return" ? 31 : 1));
+return { date:toISODate(d), time:"20:00" };
 }
 function customValue(f){
 var v = state.custom[f.id];
@@ -890,14 +807,14 @@ var lf = document.createElement("div");
 lf.className = "field";
 lf.appendChild(loadingEl("追加項目を読み込み中…"));
 wrap.appendChild(lf);
-$("agreeNum").textContent = "8";
+$("agreeNum").textContent = "6";
 return;
 }
 var fields = customFieldsList();
 var valid = {};
 fields.forEach(function(f){ valid[f.id] = true; });
 Object.keys(state.custom).forEach(function(id){ if(!valid[id]) delete state.custom[id]; });
-$("agreeNum").textContent = String(8 + fields.length);
+$("agreeNum").textContent = String(6 + fields.length);
 fields.forEach(function(f, idx){
 if(state.custom[f.id] === undefined){
 if(f.type === "choice") state.custom[f.id] = f.required && f.options.length ? f.options[0].label : "";
@@ -911,7 +828,7 @@ var h = document.createElement("h3");
 h.className = "field-title";
 var num = document.createElement("i");
 num.className = "field-num";
-num.textContent = String(8 + idx);
+num.textContent = String(6 + idx);
 var ttl = document.createElement("span");
 ttl.textContent = f.title;
 var req = document.createElement("span");
@@ -1030,7 +947,7 @@ function renderAll(){
 renderTitles();
 renderAgreement();
 renderFleet();
-buildPills($("plans"), PLANS, "plan", function(){ setReturnFromPlan();});
+buildPills($("plans"), PLANS, "plan", null);
 buildPills($("insurances"), INSURANCES, "insurance", null);
 renderExtras();
 renderPlaces();
@@ -1086,7 +1003,7 @@ if(e.data && e.data.type === "nova-config-saved") loadConfigFromServer();
 });
 
 /* --- inputs --- */
-["username","userid","returnDate","returnTime","place","memo","agreeCheck"].forEach(function(id){
+["username","userid","place","memo","agreeCheck"].forEach(function(id){
 $(id).addEventListener("input",function(){ saveUserIfNeeded(); update();});
 $(id).addEventListener("change",function(){ saveUserIfNeeded(); update();});
 });
@@ -1096,23 +1013,6 @@ try{ localStorage.removeItem(USER_STORAGE_KEY);}catch(e){}
 $("rememberUser").checked = false;
 $("savedUserStatus").textContent = "この端末に保存されていたユーザー情報を消しました。";
 });
-["pickDate","pickTime"].forEach(function(id){
-function onPickChange(){
-if(!state.payTouched){
-$("payDate").value = $("pickDate").value;
-$("payTime").value = $("pickTime").value;
-}
-update();
-}
-$(id).addEventListener("input",onPickChange);
-$(id).addEventListener("change",onPickChange);
-});
-["payDate","payTime"].forEach(function(id){
-function onPayChange(){ state.payTouched = true; update();}
-$(id).addEventListener("input",onPayChange);
-$(id).addEventListener("change",onPayChange);
-});
-
 function bookingNumber(seed,pick){
 var hash = 0;
 for(var i=0;i<seed.length;i++){ hash = ((hash << 5) - hash + seed.charCodeAt(i)) | 0;}
@@ -1133,32 +1033,15 @@ var username = $("username").value.trim();
 var userid = $("userid").value.trim();
 var identity = username && userid ? username + "（ID：" + userid + "）" : (username || (userid ? "ID：" + userid : ""));
 var agreed = agreementConfirmed && $("agreeCheck").checked;
-var pick = dateTime("pickDate","pickTime");
-var ret = dateTime("returnDate","returnTime");
-var pay = dateTime("payDate","payTime");
 var place = $("place").value;
 var memo = $("memo").value.trim();
 
 $("signature").textContent = identity || "（未入力）";
-$("planHint").textContent = configReady ? (plan.desc + " 利用期間は" + plan.days + "日単位で選べます。") : "契約プランを読み込み中…";
+$("planHint").textContent = configReady ? plan.desc : "契約プランを読み込み中…";
 $("insuranceHint").textContent = configReady ? ins.desc : "保険プランを読み込み中…";
 
-/* period validation */
-var periodOk =!!(pick && ret && ret > pick);
-var rentalDays = 1;
-if(periodOk){
-rentalDays = Math.max(1, Math.ceil((ret - pick) / 86400000));
-if(rentalDays >= plan.days && rentalDays % plan.days === 0){
-$("periodHint").textContent = "利用期間：" + rentalDays + "日間（" + fmtDT(pick) + " 〜 " + fmtDT(ret) + "）";
-$("periodHint").className = "hint";
-}else{
-$("periodHint").textContent = "エラー：" + plan.label + "プランは" + plan.days + "日単位（" + plan.days + "日・" + (plan.days*2) + "日・" + (plan.days*3) + "日…）で選んでください。現在は" + rentalDays + "日間です。";
-$("periodHint").className = "hint-warn";
-}
-}else{
-$("periodHint").textContent = "エラー：返却日時は利用開始日時より後に設定してください。";
-$("periodHint").className = "hint-warn";
-}
+/* 契約期間はプランの日数で固定（利用開始日はスタッフと相談） */
+var rentalDays = plan.days;
 
 /* price */
 var baseFull = car ? car.price * rentalDays : 0;
@@ -1172,22 +1055,19 @@ if(f.type === "choice"){ var o = customChoiceOption(f); if(o) customFee += o.fee
 });
 var total = car ? base + insFee + extrasFee + customFee : 0;
 
-var num = bookingNumber(username + "|" + userid + "|" + (car ? car.id : "none") + "|" + plan.id + "|" + ins.id + "|" +
-(pick? pick.toISOString(): "") + "|" + (ret? ret.toISOString(): "") + "|" + JSON.stringify(state.custom), pick);
+var num = bookingNumber(username + "|" + userid + "|" + (car ? car.id : "none") + "|" + plan.id + "|" + ins.id + "|" + JSON.stringify(state.custom), new Date());
 
 /* summary */
 $("sumNum").textContent = "予約番号（仮）：" + num;
 $("sumCar").textContent = car ? car.name : "現在予約できる車種がありません";
-$("sumWhen").textContent = (pick && ret)
-? fmtDT(pick) + " 〜 " + fmtDT(ret) + "（" + rentalDays + "日間・" + plan.label + "）"
-: "日時を設定してください";
+$("sumWhen").textContent = plan.label + "（" + rentalDays + "日間）・利用開始日はスタッフと要相談";
 var lines = "";
 if(car){
 lines += '<div class="line-row"><span>基本料金（' + yen(car.price) + ' × ' + rentalDays + '日）</span><span>' + yen(baseFull) + '</span></div>';
 if(discount > 0){
 lines += '<div class="line-row line-neg"><span>契約プラン割引（' + escapeHtml(plan.label) + '）</span><span>−' + yen(discount) + '</span></div>';
 }
-lines += '<div class="line-row"><span>保険：' + escapeHtml(ins.label) + (ins.monthly? '（月' + yen(ins.monthly) + 'の日割り）': '（基本料金込み）') + '</span><span>' + yen(insFee) + '</span></div>';
+lines += '<div class="line-row"><span>保険：' + escapeHtml(ins.label) + (ins.monthly? '（月' + yen(ins.monthly) + '）': '（基本料金込み）') + '</span><span>' + yen(insFee) + '</span></div>';
 chosenExtras.forEach(function(e){
 lines += '<div class="line-row"><span>' + escapeHtml(e.label) + '</span><span>' + yen(e.fee) + '</span></div>';
 });
@@ -1207,9 +1087,6 @@ if(!configReady) missing.push("設定を読み込み中です。少し待って�
 if(!CONFIG.accepting) missing.push("現在、予約受付を停止しています。受付再開までお待ちください");
 if(!car) missing.push("現在、予約できる車種がありません（貸出中・整備中・非表示のみ）");
 if(!username && !userid) missing.push("CPM2のユーザー名かユーザーIDのどちらかを入力してください");
-if(!periodOk) missing.push("返却日時を利用開始日時より後に設定してください");
-if(periodOk && (rentalDays < plan.days || rentalDays % plan.days !== 0)) missing.push(plan.label + "プランは" + plan.days + "日単位（" + plan.days + "日・" + (plan.days*2) + "日・" + (plan.days*3) + "日…）で選んでください");
-if(!pay) missing.push("支払い日時（契約開始日）を設定してください");
 customFieldsList().forEach(function(f){
 if(!f.required) return;
 if(f.type === "date" && !customValue(f)) missing.push(f.title + "を設定してください");
@@ -1231,11 +1108,9 @@ var text = [
 "車種：" + car.name,
 "契約プラン：" + plan.label + "（" + rentalDays + "日間）",
 "保険プラン：" + ins.label + "（" + ins.note + "）",
-"利用開始日時：" + fmtDT(pick),
-"返却日時：" + fmtDT(ret),
+"利用開始日：スタッフと要相談",
 "受け渡し場所：" + place,
 "オプション：" + (chosenExtras.length? chosenExtras.map(function(e){return e.label;}).join("、"): "なし"),
-"支払い日時（契約開始日）：" + fmtDT(pay),
 "料金目安：合計 " + yen(total) + "（ゲーム内通貨・仮設定／要確認）",
 "免責同意書：同意済み（署名：" + identity + "）"
 ];
