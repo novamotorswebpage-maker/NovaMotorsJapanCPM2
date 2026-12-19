@@ -250,7 +250,7 @@ footer{border-top:1px solid var(--linesoft);margin-top:44px;padding:26px 0 10px;
 
 <div class="field">
 <h3 class="field-title"><i class="field-num">3</i><span id="title-plans">契約プランを選ぶ</span></h3>
-<div class="pills" id="plans" role="group" aria-label="契約プラン"></div>
+<div id="periodWrap"></div>
 <p class="hint" id="planHint"></p>
 </div>
 
@@ -381,19 +381,9 @@ cars: [
 { id:"lambo", cls:"SUPER CAR", name:"ランボルギーニ ウラカン", spec:"スーパーカー ・ 2名 ・ 特別な日用", price:90000, status:"available"}
 ],
 plans: [
-{ id:"d30", label:"30日プラン", days:30, rate:0.6000, note:"30日間 ・ 40%OFF", desc:"30日間のカーリースプランです。基本料金が40%OFFになります。利用開始日はスタッフと相談して決めます。"},
-{ id:"d35", label:"35日プラン", days:35, rate:0.5833, note:"35日間 ・ 41.7%OFF", desc:"35日間のカーリースプランです。基本料金が41.7%OFFになります。利用開始日はスタッフと相談して決めます。"},
-{ id:"d40", label:"40日プラン", days:40, rate:0.5667, note:"40日間 ・ 43.3%OFF", desc:"40日間のカーリースプランです。基本料金が43.3%OFFになります。利用開始日はスタッフと相談して決めます。"},
-{ id:"d45", label:"45日プラン", days:45, rate:0.5500, note:"45日間 ・ 45%OFF", desc:"45日間のカーリースプランです。基本料金が45%OFFになります。利用開始日はスタッフと相談して決めます。"},
-{ id:"d50", label:"50日プラン", days:50, rate:0.5333, note:"50日間 ・ 46.7%OFF", desc:"50日間のカーリースプランです。基本料金が46.7%OFFになります。利用開始日はスタッフと相談して決めます。"},
-{ id:"d55", label:"55日プラン", days:55, rate:0.5167, note:"55日間 ・ 48.3%OFF", desc:"55日間のカーリースプランです。基本料金が48.3%OFFになります。利用開始日はスタッフと相談して決めます。"},
-{ id:"d60", label:"60日プラン", days:60, rate:0.5000, note:"60日間 ・ 50%OFF", desc:"60日間のカーリースプランです。基本料金が50%OFFになります。利用開始日はスタッフと相談して決めます。"},
-{ id:"d65", label:"65日プラン", days:65, rate:0.4917, note:"65日間 ・ 50.8%OFF", desc:"65日間のカーリースプランです。基本料金が50.8%OFFになります。利用開始日はスタッフと相談して決めます。"},
-{ id:"d70", label:"70日プラン", days:70, rate:0.4833, note:"70日間 ・ 51.7%OFF", desc:"70日間のカーリースプランです。基本料金が51.7%OFFになります。利用開始日はスタッフと相談して決めます。"},
-{ id:"d75", label:"75日プラン", days:75, rate:0.4750, note:"75日間 ・ 52.5%OFF", desc:"75日間のカーリースプランです。基本料金が52.5%OFFになります。利用開始日はスタッフと相談して決めます。"},
-{ id:"d80", label:"80日プラン", days:80, rate:0.4667, note:"80日間 ・ 53.3%OFF", desc:"80日間のカーリースプランです。基本料金が53.3%OFFになります。利用開始日はスタッフと相談して決めます。"},
-{ id:"d85", label:"85日プラン", days:85, rate:0.4583, note:"85日間 ・ 54.2%OFF", desc:"85日間のカーリースプランです。基本料金が54.2%OFFになります。利用開始日はスタッフと相談して決めます。"},
-{ id:"d90", label:"90日プラン", days:90, rate:0.4500, note:"90日間 ・ 55%OFF", desc:"90日間のカーリースプランです。基本料金が55%OFFになります。利用開始日はスタッフと相談して決めます。"}
+{ id:"m1", label:"1ヶ月プラン", days:30, rate:0.6, note:"30日間 ・ 40%OFF", desc:"30日間のカーリースプランです。基本料金が40%OFFになります。利用開始日はスタッフと相談して決めます。"},
+{ id:"m2", label:"2ヶ月プラン", days:60, rate:0.5, note:"60日間 ・ 50%OFF", desc:"60日間のカーリースプランです。基本料金が50%OFFになります。利用開始日はスタッフと相談して決めます。"},
+{ id:"m3", label:"3ヶ月プラン", days:90, rate:0.45, note:"90日間 ・ 55%OFF", desc:"90日間のカーリースプランです。基本料金が55%OFFになります。利用開始日はスタッフと相談して決めます。"}
 ],
 insurances: [
 { id:"light", label:"ライトパック", monthly:0, note:"", desc:""},
@@ -430,7 +420,7 @@ var CONFIG = cloneConfig(DEFAULT_CONFIG);
 var CARS = CONFIG.cars, PLANS = CONFIG.plans, INSURANCES = CONFIG.insurances, EXTRAS = CONFIG.extras;
 var CAR_STATUS_LABEL = { available:"受付中", rented:"貸出中", maintenance:"整備中", hidden:"非表示" };
 
-var state = { car:"m5", plan:"d30", insurance:"light", extras:{}, custom:{}};
+var state = { car:"m5", days:30, insurance:"light", extras:{}, custom:{}};
 var configReady = !APPS_SCRIPT_ENDPOINT;
 var agreementConfirmed = false;
 var USER_STORAGE_KEY = "novaMotorsUser";
@@ -738,6 +728,61 @@ update();
 el.appendChild(b);
 });
 }
+function periodAnchors(){
+return PLANS.slice().sort(function(a,b){ return a.days - b.days; });
+}
+function periodRate(days){
+var anchors = periodAnchors();
+if(!anchors.length) return 1;
+if(days <= anchors[0].days) return anchors[0].rate;
+var last = anchors[anchors.length - 1];
+if(days >= last.days) return last.rate;
+for(var i=1;i<anchors.length;i++){
+if(days <= anchors[i].days){
+var a = anchors[i-1], b = anchors[i];
+return a.rate + (b.rate - a.rate) * (days - a.days) / (b.days - a.days);
+}
+}
+return last.rate;
+}
+function offPercent(rate){
+var v = Math.round((1 - rate) * 1000) / 10;
+return (v % 1 === 0 ? String(Math.round(v)) : String(v)) + "%OFF";
+}
+function renderPeriod(){
+var wrap = $("periodWrap");
+wrap.innerHTML = "";
+if(!configReady){
+wrap.appendChild(loadingEl("契約期間を読み込み中…"));
+return;
+}
+var anchors = periodAnchors();
+var minDays = anchors.length ? anchors[0].days : 30;
+var maxDays = anchors.length ? anchors[anchors.length - 1].days : 90;
+if(state.days < minDays) state.days = minDays;
+if(state.days > maxDays) state.days = maxDays;
+state.days = minDays + Math.round((state.days - minDays) / 5) * 5;
+var lab = document.createElement("label");
+lab.className = "flabel";
+lab.setAttribute("for","periodDays");
+lab.textContent = "契約日数（" + minDays + "〜" + maxDays + "日・5日単位）";
+wrap.appendChild(lab);
+var sel = document.createElement("select");
+sel.id = "periodDays";
+sel.setAttribute("aria-label","契約日数");
+for(var d=minDays; d<=maxDays; d+=5){
+var o = document.createElement("option");
+o.value = String(d);
+o.textContent = d + "日間（" + offPercent(periodRate(d)) + "）";
+if(d === state.days) o.selected = true;
+sel.appendChild(o);
+}
+sel.addEventListener("change", function(){
+state.days = Number(sel.value);
+update();
+});
+wrap.appendChild(sel);
+}
 function renderExtras(){
 var extrasEl = $("extras");
 extrasEl.innerHTML = "";
@@ -957,7 +1002,7 @@ function renderAll(){
 renderTitles();
 renderAgreement();
 renderFleet();
-buildPills($("plans"), PLANS, "plan", null);
+renderPeriod();
 buildPills($("insurances"), INSURANCES, "insurance", null);
 renderExtras();
 renderPlaces();
@@ -1036,26 +1081,25 @@ return "NOVA-" + d + "-" + code;
 function update(){
 var car = currentCar();
 if(car) state.car = car.id;
-var plan = find(PLANS,state.plan);
 var ins = find(INSURANCES,state.insurance);
 var chosenExtras = EXTRAS.filter(function(e){ return state.extras[e.id];});
 var username = $("username").value.trim();
 var userid = $("userid").value.trim();
 var identity = username && userid ? username + "（ID：" + userid + "）" : (username || (userid ? "ID：" + userid : ""));
 var agreed = agreementConfirmed && $("agreeCheck").checked;
+var rentalDays = state.days;
 var place = $("place").value;
 var memo = $("memo").value.trim();
 
 $("signature").textContent = identity || "（未入力）";
-$("planHint").textContent = configReady ? plan.desc : "契約プランを読み込み中…";
+$("planHint").textContent = configReady ? ("契約期間は30〜90日・5日単位で選べます。現在は" + rentalDays + "日間・" + offPercent(periodRate(rentalDays)) + "です。利用開始日はスタッフと相談して決めます。") : "契約期間を読み込み中…";
 $("insuranceHint").textContent = configReady ? ins.desc : "保険プランを読み込み中…";
 
-/* 契約期間はプランの日数で固定（利用開始日はスタッフと相談） */
-var rentalDays = plan.days;
+/* 契約期間は30〜90日・5日単位で選択（利用開始日はスタッフと相談） */
 
 /* price */
 var baseFull = car ? car.price * rentalDays : 0;
-var base = Math.round(baseFull * plan.rate);
+var base = Math.round(baseFull * periodRate(rentalDays));
 var discount = baseFull - base;
 var insFee = Math.round(ins.monthly * rentalDays / 30 / 100) * 100;
 var extrasFee = chosenExtras.reduce(function(s,e){ return s + e.fee;},0);
@@ -1065,17 +1109,17 @@ if(f.type === "choice"){ var o = customChoiceOption(f); if(o) customFee += o.fee
 });
 var total = car ? base + insFee + extrasFee + customFee : 0;
 
-var num = bookingNumber(username + "|" + userid + "|" + (car ? car.id : "none") + "|" + plan.id + "|" + ins.id + "|" + JSON.stringify(state.custom), new Date());
+var num = bookingNumber(username + "|" + userid + "|" + (car ? car.id : "none") + "|" + rentalDays + "|" + ins.id + "|" + JSON.stringify(state.custom), new Date());
 
 /* summary */
 $("sumNum").textContent = "予約番号（仮）：" + num;
 $("sumCar").textContent = car ? car.name : "現在予約できる車種がありません";
-$("sumWhen").textContent = plan.label + "（" + rentalDays + "日間）・利用開始日はスタッフと要相談";
+$("sumWhen").textContent = rentalDays + "日間（" + offPercent(periodRate(rentalDays)) + "）・利用開始日はスタッフと要相談";
 var lines = "";
 if(car){
 lines += '<div class="line-row"><span>基本料金（' + yen(car.price) + ' × ' + rentalDays + '日）</span><span>' + yen(baseFull) + '</span></div>';
 if(discount > 0){
-lines += '<div class="line-row line-neg"><span>契約プラン割引（' + escapeHtml(plan.label) + '）</span><span>−' + yen(discount) + '</span></div>';
+lines += '<div class="line-row line-neg"><span>契約期間割引（' + rentalDays + '日間・' + offPercent(periodRate(rentalDays)) + '）</span><span>−' + yen(discount) + '</span></div>';
 }
 lines += '<div class="line-row"><span>保険：' + escapeHtml(ins.label) + (ins.monthly? '（月' + yen(ins.monthly) + '）': '（基本料金込み）') + '</span><span>' + yen(insFee) + '</span></div>';
 chosenExtras.forEach(function(e){
@@ -1116,7 +1160,7 @@ var text = [
 "ユーザー名：" + (username || "（未入力）"),
 "ユーザーID：" + (userid || "（未入力）"),
 "車種：" + car.name,
-"契約プラン：" + plan.label + "（" + rentalDays + "日間）",
+"契約期間：" + rentalDays + "日間（" + offPercent(periodRate(rentalDays)) + "）",
 "保険プラン：" + ins.label + "（" + ins.note + "）",
 "利用開始日：スタッフと要相談",
 "受け渡し場所：" + place,
