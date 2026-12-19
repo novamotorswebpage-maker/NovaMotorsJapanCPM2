@@ -241,17 +241,6 @@ footer{border-top:1px solid var(--linesoft);margin-top:44px;padding:26px 0 10px;
 <button class="clearbtn" id="clearSavedUser" type="button">保存済みユーザー情報を消す</button>
 <p class="hint" id="savedUserStatus" role="status"></p>
 <label class="honeypot">会社名<input type="text" id="website" tabindex="-1" autocomplete="off"></label>
-<div class="spacer"></div>
-<div class="row2">
-<div>
-<label class="flabel" for="bookDate">予約申込日</label>
-<input type="date" id="bookDate">
-</div>
-<div>
-<label class="flabel" for="bookTime">予約申込時刻（30分単位）</label>
-<select id="bookTime" class="timesel"></select>
-</div>
-</div>
 </div>
 
 <div class="field">
@@ -646,11 +635,6 @@ sel.appendChild(o);
 });
 
 /* --- defaults --- */
-var now = new Date();
-var bookDefault = new Date(now);
-bookDefault.setMinutes(bookDefault.getMinutes() > 30? 60: 30, 0, 0);
-$("bookDate").value = toISODate(bookDefault);
-$("bookTime").value = pad(bookDefault.getHours()) + ":" + pad(bookDefault.getMinutes());
 var tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
 $("pickDate").value = toISODate(tomorrow);
 $("pickTime").value = "20:00";
@@ -718,6 +702,13 @@ fleetEl.appendChild(b);
 }
 function buildPills(el,items,key,onPick){
 el.innerHTML = "";
+if(!configReady){
+var lp=document.createElement("p");
+lp.className="hint";
+lp.textContent = (key==="plan" ? "契約プランを読み込み中…" : "保険プランを読み込み中…");
+el.appendChild(lp);
+return;
+}
 if(!findOrNull(items, state[key])) state[key] = items[0].id;
 items.forEach(function(it){
 var b=document.createElement("button");
@@ -735,6 +726,12 @@ el.appendChild(b);
 function renderExtras(){
 var extrasEl = $("extras");
 extrasEl.innerHTML = "";
+if(!configReady){
+var lp=document.createElement("p");
+lp.className="hint"; lp.textContent="オプションを読み込み中…";
+extrasEl.appendChild(lp);
+return;
+}
 var valid = {};
 EXTRAS.forEach(function(ex){ valid[ex.id] = true; });
 Object.keys(state.extras).forEach(function(id){ if(!valid[id]) delete state.extras[id]; });
@@ -833,7 +830,7 @@ if(e.data && e.data.type === "nova-config-saved") loadConfigFromServer();
 });
 
 /* --- inputs --- */
-["username","userid","bookDate","bookTime","returnDate","returnTime","place","memo","agreeCheck"].forEach(function(id){
+["username","userid","returnDate","returnTime","place","memo","agreeCheck"].forEach(function(id){
 $(id).addEventListener("input",function(){ saveUserIfNeeded(); update();});
 $(id).addEventListener("change",function(){ saveUserIfNeeded(); update();});
 });
@@ -880,7 +877,6 @@ var username = $("username").value.trim();
 var userid = $("userid").value.trim();
 var identity = username && userid ? username + "（ID：" + userid + "）" : (username || (userid ? "ID：" + userid : ""));
 var agreed = agreementConfirmed && $("agreeCheck").checked;
-var book = dateTime("bookDate","bookTime");
 var pick = dateTime("pickDate","pickTime");
 var ret = dateTime("returnDate","returnTime");
 var pay = dateTime("payDate","payTime");
@@ -888,16 +884,21 @@ var place = $("place").value;
 var memo = $("memo").value.trim();
 
 $("signature").textContent = identity || "（未入力）";
-$("planHint").textContent = plan.desc + " 返却日時はあとから手動でも変更できます。";
-$("insuranceHint").textContent = ins.desc;
+$("planHint").textContent = configReady ? (plan.desc + " 貸出期間は" + plan.days + "日単位で選べます。") : "契約プランを読み込み中…";
+$("insuranceHint").textContent = configReady ? ins.desc : "保険プランを読み込み中…";
 
 /* period validation */
 var periodOk =!!(pick && ret && ret > pick);
 var rentalDays = 1;
 if(periodOk){
 rentalDays = Math.max(1, Math.ceil((ret - pick) / 86400000));
+if(rentalDays >= plan.days && rentalDays % plan.days === 0){
 $("periodHint").textContent = "貸出期間：" + rentalDays + "日間（" + fmtDT(pick) + " 〜 " + fmtDT(ret) + "）";
 $("periodHint").className = "hint";
+}else{
+$("periodHint").textContent = "エラー：" + plan.label + "プランは" + plan.days + "日単位（" + plan.days + "日・" + (plan.days*2) + "日・" + (plan.days*3) + "日…）で選んでください。現在は" + rentalDays + "日間です。";
+$("periodHint").className = "hint-warn";
+}
 }else{
 $("periodHint").textContent = "エラー：返却日時は貸出日時より後に設定してください。";
 $("periodHint").className = "hint-warn";
@@ -941,8 +942,7 @@ if(!CONFIG.accepting) missing.push("現在、予約受付を停止していま�
 if(!car) missing.push("現在、予約できる車種がありません（貸出中・整備中・非表示のみ）");
 if(!username && !userid) missing.push("CPM2のユーザー名かユーザーIDのどちらかを入力してください");
 if(!periodOk) missing.push("返却日時を貸出日時より後に設定してください");
-if(periodOk && rentalDays < plan.days) missing.push(plan.label + "プランは" + plan.days + "日間以上で選んでください（短期で使う場合は短いプランへ変更してください）");
-if(!book) missing.push("予約申込日を設定してください");
+if(periodOk && (rentalDays < plan.days || rentalDays % plan.days !== 0)) missing.push(plan.label + "プランは" + plan.days + "日単位（" + plan.days + "日・" + (plan.days*2) + "日・" + (plan.days*3) + "日…）で選んでください");
 if(!pay) missing.push("支払い日時（契約開始日）を設定してください");
 if(!agreed) missing.push("免責同意書を開いて内容を確認し、同意チェックを入れてください");
 var ready = missing.length === 0;
@@ -958,7 +958,6 @@ var text = [
 "ユーザー名：" + (username || "（未入力）"),
 "ユーザーID：" + (userid || "（未入力）"),
 "車種：" + car.name,
-"予約日時：" + fmtDT(book),
 "契約プラン：" + plan.label + "（" + rentalDays + "日間）",
 "保険プラン：" + ins.label + "（" + ins.note + "）",
 "貸出日時：" + fmtDT(pick),
