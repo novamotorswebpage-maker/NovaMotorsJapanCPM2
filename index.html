@@ -213,7 +213,7 @@ footer{border-top:1px solid var(--linesoft);margin-top:44px;padding:26px 0 10px;
 <main class="wrap">
 <div class="notice-banner" id="noticeBanner" role="status" hidden></div>
 <div class="steps" aria-label="予約の流れ">
-<div class="step"><b><i class="stepnum">1</i>車種と日時を選ぶ</b><p>乗りたい車と、貸出・返却の日時を選びます。</p></div>
+<div class="step"><b><i class="stepnum">1</i>車種と日時を選ぶ</b><p>乗りたい車と、利用開始・返却の日時を選びます。</p></div>
 <div class="step"><b><i class="stepnum">2</i>プランと同意書を確認</b><p>契約・保険プランを選び、免責同意書に同意します。</p></div>
 <div class="step"><b><i class="stepnum">3</i>予約文をコピーして送る</b><p>生成された予約文をコピーして、ゲーム内チャット／DMでスタッフへ送ります。確定はスタッフの返信後です。</p></div>
 </div>
@@ -255,15 +255,15 @@ footer{border-top:1px solid var(--linesoft);margin-top:44px;padding:26px 0 10px;
 </div>
 
 <div class="field">
-<h3 class="field-title"><i class="field-num">4</i><span id="title-period">貸出・返却日時</span></h3>
-<p class="subhead">貸出</p>
+<h3 class="field-title"><i class="field-num">4</i><span id="title-period">利用開始・返却日時</span></h3>
+<p class="subhead">利用開始</p>
 <div class="row2">
 <div>
-<label class="flabel" for="pickDate">貸出日</label>
+<label class="flabel" for="pickDate">利用開始日</label>
 <input type="date" id="pickDate">
 </div>
 <div>
-<label class="flabel" for="pickTime">貸出時刻（30分単位）</label>
+<label class="flabel" for="pickTime">利用開始時刻（30分単位）</label>
 <select id="pickTime" class="timesel"></select>
 </div>
 </div>
@@ -315,7 +315,7 @@ footer{border-top:1px solid var(--linesoft);margin-top:44px;padding:26px 0 10px;
 <select id="payTime" class="timesel"></select>
 </div>
 </div>
-<p class="hint">ゲーム内通貨でのお支払い予定日時です。初期値は貸出日時と同じにしています。</p>
+<p class="hint">ゲーム内通貨でのお支払い予定日時です。初期値は利用開始日時と同じにしています。</p>
 </div>
 
 <div id="customFields"></div>
@@ -356,9 +356,9 @@ footer{border-top:1px solid var(--linesoft);margin-top:44px;padding:26px 0 10px;
 <p class="lead">ゲーム内での貸し出しを想定したルールです。詳しくは免責同意書とスタッフへの相談でご確認ください。</p>
 <div class="notes">
 <div class="note-item"><b>予約の確定</b><p>申込文を送った時点ではまだ確定ではありません。スタッフから「予約確定」の返信があって初めて成立します。</p></div>
-<div class="note-item"><b>受け渡し</b><p>貸出時刻に受け渡し場所で合流し、車両をお渡しします。遅れそうなときは事前に一言ください。</p></div>
+<div class="note-item"><b>受け渡し</b><p>利用開始時刻に受け渡し場所で合流し、車両をお渡しします。遅れそうなときは事前に一言ください。</p></div>
 <div class="note-item"><b>事故・破損</b><p>ぶつけてしまったら、その場でスタッフへ連絡してください。自己負担の割合は保険プランで変わります。</p></div>
-<div class="note-item"><b>延長・キャンセル</b><p>延長は返却予定の前までに相談を。キャンセルは貸出開始前までに連絡すれば料金はかかりません。</p></div>
+<div class="note-item"><b>延長・キャンセル</b><p>延長は返却予定の前までに相談を。キャンセルは利用開始前までに連絡すれば料金はかかりません。</p></div>
 </div>
 </section>
 </main>
@@ -424,10 +424,10 @@ cars: [
 { id:"lambo", cls:"SUPER CAR", name:"ランボルギーニ ウラカン", spec:"スーパーカー ・ 2名 ・ 特別な日用", price:90000, status:"available"}
 ],
 plans: [
-{ id:"spot", label:"スポット", days:1, rate:1.0, note:"1日〜 ・ 基本料金", desc:"1日から借りられる基本プランです。選ぶと返却予定が貸出の翌日に設定されます。"},
-{ id:"weekly", label:"ウィークリー", days:7, rate:0.8, note:"1週間 ・ 20%OFF", desc:"1週間プランです。基本料金が20%OFFになり、返却予定が貸出の7日後に設定されます。"},
-{ id:"monthly", label:"マンスリー", days:30, rate:0.6, note:"1ヶ月 ・ 40%OFF", desc:"1ヶ月プランです。基本料金が40%OFFになり、返却予定が貸出の30日後に設定されます。"},
-{ id:"lease", label:"長期リース", days:90, rate:0.45, note:"3ヶ月 ・ 55%OFF", desc:"3ヶ月の長期リースです。基本料金が55%OFFになり、返却予定が貸出の90日後に設定されます。"}
+{ id:"spot", label:"スポット", days:1, rate:1.0, note:"1日〜 ・ 基本料金", desc:"1日から借りられる基本プランです。選ぶと返却予定が利用開始の翌日に設定されます。"},
+{ id:"weekly", label:"ウィークリー", days:7, rate:0.8, note:"1週間 ・ 20%OFF", desc:"1週間プランです。基本料金が20%OFFになり、返却予定が利用開始の7日後に設定されます。"},
+{ id:"monthly", label:"マンスリー", days:30, rate:0.6, note:"1ヶ月 ・ 40%OFF", desc:"1ヶ月プランです。基本料金が40%OFFになり、返却予定が利用開始の30日後に設定されます。"},
+{ id:"lease", label:"長期リース", days:90, rate:0.45, note:"3ヶ月 ・ 55%OFF", desc:"3ヶ月の長期リースです。基本料金が55%OFFになり、返却予定が利用開始の90日後に設定されます。"}
 ],
 insurances: [
 { id:"p1", label:"プラン1", monthly:0, note:"基本料金込み ・ 自己負担80%", desc:"プラン1：基本料金込み。事故時の修理費の自己負担は80％です。"},
@@ -445,7 +445,7 @@ titles: {
 cars: "車種を選ぶ",
 user: "ユーザー名と予約日時",
 plans: "契約プランを選ぶ",
-period: "貸出・返却日時",
+period: "利用開始・返却日時",
 insurances: "保険プランを選ぶ",
 extras: "オプションと受け渡し",
 payment: "支払い日時（契約開始日）"
@@ -1140,7 +1140,7 @@ var place = $("place").value;
 var memo = $("memo").value.trim();
 
 $("signature").textContent = identity || "（未入力）";
-$("planHint").textContent = configReady ? (plan.desc + " 貸出期間は" + plan.days + "日単位で選べます。") : "契約プランを読み込み中…";
+$("planHint").textContent = configReady ? (plan.desc + " 利用期間は" + plan.days + "日単位で選べます。") : "契約プランを読み込み中…";
 $("insuranceHint").textContent = configReady ? ins.desc : "保険プランを読み込み中…";
 
 /* period validation */
@@ -1149,14 +1149,14 @@ var rentalDays = 1;
 if(periodOk){
 rentalDays = Math.max(1, Math.ceil((ret - pick) / 86400000));
 if(rentalDays >= plan.days && rentalDays % plan.days === 0){
-$("periodHint").textContent = "貸出期間：" + rentalDays + "日間（" + fmtDT(pick) + " 〜 " + fmtDT(ret) + "）";
+$("periodHint").textContent = "利用期間：" + rentalDays + "日間（" + fmtDT(pick) + " 〜 " + fmtDT(ret) + "）";
 $("periodHint").className = "hint";
 }else{
 $("periodHint").textContent = "エラー：" + plan.label + "プランは" + plan.days + "日単位（" + plan.days + "日・" + (plan.days*2) + "日・" + (plan.days*3) + "日…）で選んでください。現在は" + rentalDays + "日間です。";
 $("periodHint").className = "hint-warn";
 }
 }else{
-$("periodHint").textContent = "エラー：返却日時は貸出日時より後に設定してください。";
+$("periodHint").textContent = "エラー：返却日時は利用開始日時より後に設定してください。";
 $("periodHint").className = "hint-warn";
 }
 
@@ -1207,7 +1207,7 @@ if(!configReady) missing.push("設定を読み込み中です。少し待って�
 if(!CONFIG.accepting) missing.push("現在、予約受付を停止しています。受付再開までお待ちください");
 if(!car) missing.push("現在、予約できる車種がありません（貸出中・整備中・非表示のみ）");
 if(!username && !userid) missing.push("CPM2のユーザー名かユーザーIDのどちらかを入力してください");
-if(!periodOk) missing.push("返却日時を貸出日時より後に設定してください");
+if(!periodOk) missing.push("返却日時を利用開始日時より後に設定してください");
 if(periodOk && (rentalDays < plan.days || rentalDays % plan.days !== 0)) missing.push(plan.label + "プランは" + plan.days + "日単位（" + plan.days + "日・" + (plan.days*2) + "日・" + (plan.days*3) + "日…）で選んでください");
 if(!pay) missing.push("支払い日時（契約開始日）を設定してください");
 customFieldsList().forEach(function(f){
@@ -1231,7 +1231,7 @@ var text = [
 "車種：" + car.name,
 "契約プラン：" + plan.label + "（" + rentalDays + "日間）",
 "保険プラン：" + ins.label + "（" + ins.note + "）",
-"貸出日時：" + fmtDT(pick),
+"利用開始日時：" + fmtDT(pick),
 "返却日時：" + fmtDT(ret),
 "受け渡し場所：" + place,
 "オプション：" + (chosenExtras.length? chosenExtras.map(function(e){return e.label;}).join("、"): "なし"),
