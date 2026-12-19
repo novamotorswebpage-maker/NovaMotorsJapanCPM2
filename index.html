@@ -459,6 +459,7 @@ var CARS = CONFIG.cars, PLANS = CONFIG.plans, INSURANCES = CONFIG.insurances, EX
 var CAR_STATUS_LABEL = { available:"受付中", rented:"貸出中", maintenance:"整備中", hidden:"非表示" };
 
 var state = { car:"m5", plan:"weekly", insurance:"p2", extras:{}, payTouched:false};
+var configReady = !APPS_SCRIPT_ENDPOINT;
 var agreementConfirmed = false;
 var USER_STORAGE_KEY = "novaMotorsUser";
 
@@ -591,6 +592,7 @@ oldAgreement.title !== cfg.agreement.title ||
 oldAgreement.body !== cfg.agreement.body ||
 oldAgreement.version !== cfg.agreement.version;
 CONFIG = cfg;
+configReady = true;
 if(agreementChanged) resetAgreementConfirmation();
 CARS = cfg.cars; PLANS = cfg.plans; INSURANCES = cfg.insurances; EXTRAS = cfg.extras;
 var banner = $("noticeBanner");
@@ -614,16 +616,22 @@ if(done) return; done = true;
 try{ delete window[callbackName]; }catch(e){ window[callbackName] = undefined; }
 if(script.parentNode) script.parentNode.removeChild(script);
 }
+function fallbackToDefaults(){
+if(configReady) return;
+configReady = true;
+renderAll();
+update();
+}
 window[callbackName] = function(data){
 cleanup();
-if(data && data.ok && data.config) applyConfig(data.config);
+if(!(data && data.ok && data.config && applyConfig(data.config))) fallbackToDefaults();
 };
-script.onerror = cleanup;
+script.onerror = function(){ cleanup(); fallbackToDefaults(); };
 script.src = APPS_SCRIPT_ENDPOINT +
 (APPS_SCRIPT_ENDPOINT.indexOf("?") === -1 ? "?" : "&") +
 "action=config&callback=" + encodeURIComponent(callbackName) + "&_=" + Date.now();
 document.head.appendChild(script);
-setTimeout(cleanup, 10000);
+setTimeout(function(){ cleanup(); fallbackToDefaults(); }, 10000);
 }
 
 /* --- time selects: 30分単位 --- */
@@ -670,6 +678,13 @@ c.setAttribute("aria-pressed", c.dataset.id===id? "true": "false");
 function renderFleet(){
 var fleetEl = $("fleet");
 fleetEl.innerHTML = "";
+if(!configReady){
+var lp = document.createElement("p");
+lp.className = "hint";
+lp.textContent = "登録車種を読み込み中…";
+fleetEl.appendChild(lp);
+return;
+}
 var car = currentCar();
 if(car) state.car = car.id;
 var vis = visibleCars();
