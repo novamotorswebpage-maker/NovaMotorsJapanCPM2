@@ -59,6 +59,7 @@ h2{font-size:clamp(24px,5vw,32px);font-weight:900;margin:0 0 6px;letter-spacing:
 .field{margin-bottom:38px}
 .field-title{font-size:17px;font-weight:900;margin:0 0 14px;display:flex;align-items:center;gap:10px}
 .field-num{font-style:normal;font-size:12px;font-weight:900;color:#17130a;background:var(--gold);width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.req{font-size:11px;font-weight:700;color:var(--goldb);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
 
 /* fleet */
 .fleet{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -108,6 +109,10 @@ input[type="date"],select,input[type="text"],input[type="email"]{width:100%;min-
 .honeypot{position:absolute;left:-9999px;opacity:0}
 .hint{font-size:13px;color:var(--muted);margin:8px 0 0}
 .hint-warn{font-size:13.5px;color:var(--warn);font-weight:700;margin:8px 0 0}
+.loading{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--goldb);margin:6px 0;padding:16px;border:1px dashed var(--line);border-radius:12px;background:var(--panel)}
+.spinner{flex:none;width:20px;height:20px;border-radius:50%;border:3px solid rgba(198,161,91,.25);border-top-color:var(--gold);animation:nova-spin .8s linear infinite}
+@keyframes nova-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner{animation-duration:2.4s}}
 .spacer{height:16px}
 .subhead{font-size:14px;font-weight:900;color:var(--goldb);margin:0 0 10px}
 
@@ -220,12 +225,12 @@ footer{border-top:1px solid var(--linesoft);margin-top:44px;padding:26px 0 10px;
 <div class="reserve-grid">
 <div>
 <div class="field">
-<h3 class="field-title"><i class="field-num">1</i>車種を選ぶ</h3>
+<h3 class="field-title"><i class="field-num">1</i><span id="title-cars">車種を選ぶ</span></h3>
 <div class="fleet" id="fleet"></div>
 </div>
 
 <div class="field">
-<h3 class="field-title"><i class="field-num">2</i>ユーザー名と予約日時</h3>
+<h3 class="field-title"><i class="field-num">2</i><span id="title-user">ユーザー名と予約日時</span></h3>
 <label class="flabel" for="username">CPM2のユーザー名</label>
 <input type="text" id="username" maxlength="30" placeholder="例：MarisaChan" autocomplete="off">
 <p class="hint">ゲーム内のユーザー名だけを入れてください。免責同意書の署名欄にも自動で入ります。</p>
@@ -244,13 +249,13 @@ footer{border-top:1px solid var(--linesoft);margin-top:44px;padding:26px 0 10px;
 </div>
 
 <div class="field">
-<h3 class="field-title"><i class="field-num">3</i>契約プランを選ぶ</h3>
+<h3 class="field-title"><i class="field-num">3</i><span id="title-plans">契約プランを選ぶ</span></h3>
 <div class="pills" id="plans" role="group" aria-label="契約プラン"></div>
 <p class="hint" id="planHint"></p>
 </div>
 
 <div class="field">
-<h3 class="field-title"><i class="field-num">4</i>貸出・返却日時</h3>
+<h3 class="field-title"><i class="field-num">4</i><span id="title-period">貸出・返却日時</span></h3>
 <p class="subhead">貸出</p>
 <div class="row2">
 <div>
@@ -278,14 +283,14 @@ footer{border-top:1px solid var(--linesoft);margin-top:44px;padding:26px 0 10px;
 </div>
 
 <div class="field">
-<h3 class="field-title"><i class="field-num">5</i>保険プランを選ぶ</h3>
+<h3 class="field-title"><i class="field-num">5</i><span id="title-insurances">保険プランを選ぶ</span></h3>
 <div class="pills" id="insurances" role="group" aria-label="保険プラン"></div>
 <p class="hint" id="insuranceHint"></p>
 <p class="hint">保険料は月額の仮設定です。短期契約では日割りで目安を計算します（仮設定／要確認）。</p>
 </div>
 
 <div class="field">
-<h3 class="field-title"><i class="field-num">6</i>オプションと受け渡し</h3>
+<h3 class="field-title"><i class="field-num">6</i><span id="title-extras">オプションと受け渡し</span></h3>
 <div class="extras" id="extras"></div>
 <div class="spacer"></div>
 <label class="flabel" for="place">受け渡し場所</label>
@@ -299,7 +304,7 @@ footer{border-top:1px solid var(--linesoft);margin-top:44px;padding:26px 0 10px;
 </div>
 
 <div class="field">
-<h3 class="field-title"><i class="field-num">7</i>支払い日時（契約開始日）</h3>
+<h3 class="field-title"><i class="field-num">7</i><span id="title-payment">支払い日時（契約開始日）</span></h3>
 <div class="row2">
 <div>
 <label class="flabel" for="payDate">支払い日（契約開始日）</label>
@@ -313,8 +318,10 @@ footer{border-top:1px solid var(--linesoft);margin-top:44px;padding:26px 0 10px;
 <p class="hint">ゲーム内通貨でのお支払い予定日時です。初期値は貸出日時と同じにしています。</p>
 </div>
 
+<div id="customFields"></div>
+
 <div class="field">
-<h3 class="field-title"><i class="field-num">8</i><span id="agreeHeading">免責同意書</span></h3>
+<h3 class="field-title"><i class="field-num" id="agreeNum">8</i><span id="agreeHeading">免責同意書</span></h3>
 <div class="agree-box">
 <p>事故・破損時の自己負担、距離超過、無断延長、返却遅延、禁止行為、返却時の査定方法などをまとめた、ゲーム内趣味契約用の同意書です。内容を読んで同意すると、予約申込文が生成されます。</p>
 <button class="readbtn" id="readAgree" type="button">免責同意書を読む</button>
@@ -433,6 +440,17 @@ extras: [
 { id:"fuel", label:"満タン返し不要", fee:8000},
 { id:"priority", label:"延長の優先権", fee:3000}
 ],
+places: ["マクド", "希望地点（要相談）"],
+titles: {
+cars: "車種を選ぶ",
+user: "ユーザー名と予約日時",
+plans: "契約プランを選ぶ",
+period: "貸出・返却日時",
+insurances: "保険プランを選ぶ",
+extras: "オプションと受け渡し",
+payment: "支払い日時（契約開始日）"
+},
+customFields: [],
 agreement: {
 title: "NOVA MOTORS 免責同意書",
 body: "第1条（契約の性質）\n本同意書は、ゲーム内カーリース会社「NOVA MOTORS」の趣味用レンタカー貸し出しに関する取り決めです。料金はすべてゲーム内通貨で支払うものとし、現実のお金・個人情報は一切扱いません。予約は、申込文へのスタッフの「予約確定」の返信をもって成立します。\n\n第2条（事故・破損と自己負担）\n貸出期間中に事故・接触・破損が発生した場合は、その場でスタッフへ連絡してください。修理費の自己負担割合は保険プランにより、プラン1は80％、プラン2は40％、プラン3は0％を仮設定とします。連絡のないまま返却された破損は、査定時に発見された時点で自己負担の対象となります。\n\n第3条（走行距離と距離超過）\n走行距離の目安は1日あたり100km（仮設定）とします。超過した場合は距離超過料金が発生します。保険プラン2では距離超過料金が1,000円引き、プラン3では1契約につき1回、走行距離が+10kmされます。\n\n第4条（無断延長・返却遅延）\n延長を希望する場合は、返却予定時刻の前までにスタッフへ相談してください。無断延長・返却遅延があった場合は、遅延時間に応じた追加料金（仮設定）が発生する場合があります。連絡が取れない状態が続く場合、次回以降の貸し出しをお断りすることがあります。\n\n第5条（禁止行為）\n車両の無断転貸・売却、スタッフに無断での改造やバイナル・カラーの変更、故意の破損、他のプレイヤーへの迷惑行為への使用は禁止します。禁止行為が確認された場合、契約は即時終了となり、修理・原状回復の費用は自己負担となります。\n\n第6条（返却時の査定方法）\n返却時はスタッフと一緒に車両の状態（傷・破損・燃料）と走行距離を確認します。貸出時と返却時のスクリーンショットを残す場合があります。査定結果に納得できない場合は、その場でスタッフと相談してください。\n\n第7条（キャンセル）\n貸出開始前までに連絡いただければ、キャンセル料金はかかりません。無断キャンセルが続く場合、次回以降の予約をお断りすることがあります。\n\n第8条（その他）\n車種・料金・各プランの内容は仮設定であり、スタッフの確認により変更される場合があります。本同意書の内容は、ゲームを楽しむための目安として、双方が気持ちよく遊べるよう運用します。",
@@ -447,7 +465,7 @@ var CONFIG = cloneConfig(DEFAULT_CONFIG);
 var CARS = CONFIG.cars, PLANS = CONFIG.plans, INSURANCES = CONFIG.insurances, EXTRAS = CONFIG.extras;
 var CAR_STATUS_LABEL = { available:"受付中", rented:"貸出中", maintenance:"整備中", hidden:"非表示" };
 
-var state = { car:"m5", plan:"weekly", insurance:"p2", extras:{}, payTouched:false};
+var state = { car:"m5", plan:"weekly", insurance:"p2", extras:{}, custom:{}, payTouched:false};
 var configReady = !APPS_SCRIPT_ENDPOINT;
 var agreementConfirmed = false;
 var USER_STORAGE_KEY = "novaMotorsUser";
@@ -547,12 +565,48 @@ var fee = cleanNum(x.fee,0,10000000); if(fee === null) return;
 extras.push({ id:idOf(x.id,"extra",i), label:label, fee:Math.round(fee) });
 });
 if(!plans.length || !insurances.length) return null;
+var places = [];
+var seenPlace = {};
+(Array.isArray(raw.places) ? raw.places : []).slice(0,20).forEach(function(v){
+var name = cleanStr(v,40);
+if(!name || seenPlace[name]) return;
+seenPlace[name] = true;
+places.push(name);
+});
+if(!places.length) places = DEFAULT_CONFIG.places.slice();
+var rawTitles = (raw.titles && typeof raw.titles === "object") ? raw.titles : {};
+var titles = {};
+Object.keys(DEFAULT_CONFIG.titles).forEach(function(k){
+titles[k] = cleanStr(rawTitles[k],40) || DEFAULT_CONFIG.titles[k];
+});
+var customFields = [];
+(Array.isArray(raw.customFields) ? raw.customFields : []).slice(0,10).forEach(function(f,i){
+if(!f || typeof f !== "object") return;
+var title = cleanStr(f.title,40); if(!title) return;
+var type = ["choice","date","datetime"].indexOf(f.type) !== -1 ? f.type : "choice";
+var role = ["reservation","pickup","return","payment"].indexOf(f.role) !== -1 ? f.role : "";
+if(type === "choice") role = "";
+var options = [];
+if(type === "choice"){
+var seenLabel = {};
+(Array.isArray(f.options) ? f.options : []).slice(0,20).forEach(function(o){
+if(!o || typeof o !== "object") return;
+var label = cleanStr(o.label,40); if(!label || seenLabel[label]) return;
+seenLabel[label] = true;
+var fee = cleanNum(o.fee,0,10000000); if(fee === null) fee = 0;
+options.push({ label:label, fee:Math.round(fee), note:cleanStr(o.note,80) });
+});
+if(!options.length) return;
+}
+customFields.push({ id:idOf(f.id,"custom",i), title:title, type:type, role:role,
+  required:f.required !== false, note:cleanStr(f.note,120), options:options });
+});
 var agr = (raw.agreement && typeof raw.agreement === "object") ? raw.agreement : {};
 var agrBody = String(agr.body == null ? "" : agr.body).trim().slice(0,8000);
 return {
 notice: cleanStr(raw.notice,200),
 accepting: raw.accepting !== false,
-cars: cars, plans: plans, insurances: insurances, extras: extras,
+cars: cars, plans: plans, insurances: insurances, extras: extras, places: places, titles: titles, customFields: customFields,
 agreement: {
 title: cleanStr(agr.title,80) || DEFAULT_CONFIG.agreement.title,
 body: agrBody || DEFAULT_CONFIG.agreement.body,
@@ -659,14 +713,50 @@ Array.prototype.forEach.call(el.children,function(c){
 c.setAttribute("aria-pressed", c.dataset.id===id? "true": "false");
 });
 }
+function loadingEl(text){
+var p = document.createElement("p");
+p.className = "loading";
+p.setAttribute("role","status");
+p.setAttribute("aria-live","polite");
+var sp = document.createElement("span");
+sp.className = "spinner";
+sp.setAttribute("aria-hidden","true");
+p.appendChild(sp);
+p.appendChild(document.createTextNode(text));
+return p;
+}
+function renderTitles(){
+var titles = CONFIG.titles || DEFAULT_CONFIG.titles;
+Object.keys(DEFAULT_CONFIG.titles).forEach(function(k){
+var el = $("title-" + k);
+if(el) el.textContent = titles[k] || DEFAULT_CONFIG.titles[k];
+});
+}
+function renderPlaces(){
+var sel = $("place");
+var prev = sel.value;
+sel.innerHTML = "";
+if(!configReady){
+var lo = document.createElement("option");
+lo.value = ""; lo.textContent = "受け渡し場所を読み込み中…";
+sel.appendChild(lo);
+sel.disabled = true;
+return;
+}
+sel.disabled = false;
+var places = (CONFIG.places && CONFIG.places.length) ? CONFIG.places : DEFAULT_CONFIG.places;
+places.forEach(function(name){
+var o = document.createElement("option");
+o.value = name; o.textContent = name;
+sel.appendChild(o);
+});
+if(places.indexOf(prev) !== -1) sel.value = prev;
+}
 function renderFleet(){
 var fleetEl = $("fleet");
 fleetEl.innerHTML = "";
 if(!configReady){
-var lp = document.createElement("p");
-lp.className = "hint";
-lp.textContent = "登録車種を読み込み中…";
-fleetEl.appendChild(lp);
+fleetEl.appendChild(loadingEl("登録車種を読み込み中…"));
 return;
 }
 var car = currentCar();
@@ -703,10 +793,7 @@ fleetEl.appendChild(b);
 function buildPills(el,items,key,onPick){
 el.innerHTML = "";
 if(!configReady){
-var lp=document.createElement("p");
-lp.className="hint";
-lp.textContent = (key==="plan" ? "契約プランを読み込み中…" : "保険プランを読み込み中…");
-el.appendChild(lp);
+el.appendChild(loadingEl(key==="plan" ? "契約プランを読み込み中…" : "保険プランを読み込み中…"));
 return;
 }
 if(!findOrNull(items, state[key])) state[key] = items[0].id;
@@ -727,9 +814,7 @@ function renderExtras(){
 var extrasEl = $("extras");
 extrasEl.innerHTML = "";
 if(!configReady){
-var lp=document.createElement("p");
-lp.className="hint"; lp.textContent="オプションを読み込み中…";
-extrasEl.appendChild(lp);
+extrasEl.appendChild(loadingEl("オプションを読み込み中…"));
 return;
 }
 var valid = {};
@@ -755,6 +840,174 @@ update();
 extrasEl.appendChild(b);
 });
 }
+function customFieldsList(){
+return (CONFIG.customFields && Array.isArray(CONFIG.customFields)) ? CONFIG.customFields : [];
+}
+function roleDefaultDateTime(role){
+var now = new Date();
+if(role === "pickup") return { date:$("pickDate").value, time:$("pickTime").value };
+if(role === "return") return { date:$("returnDate").value, time:$("returnTime").value };
+if(role === "payment") return { date:$("payDate").value, time:$("payTime").value };
+if(role === "reservation") return { date:toISODate(now), time:pad(now.getHours()) + ":" + (now.getMinutes() < 30 ? "00" : "30") };
+return { date:"", time:"20:00" };
+}
+function customValue(f){
+var v = state.custom[f.id];
+if(f.type === "choice"){
+for(var i=0;i<f.options.length;i++) if(f.options[i].label === v) return v;
+return f.required && f.options.length ? f.options[0].label : "";
+}
+if(f.type === "date") return (typeof v === "string") ? v : "";
+if(v && typeof v === "object") return { date:v.date || "", time:v.time || "20:00" };
+return { date:"", time:"20:00" };
+}
+function customChoiceOption(f){
+var v = customValue(f);
+for(var i=0;i<f.options.length;i++) if(f.options[i].label === v) return f.options[i];
+return null;
+}
+function customTextLines(){
+var out = [];
+customFieldsList().forEach(function(f){
+if(f.type === "choice"){
+var o = customChoiceOption(f);
+if(o) out.push(f.title + "：" + o.label + (o.fee ? "（+" + yen(o.fee) + "）" : ""));
+}else if(f.type === "date"){
+var v = customValue(f);
+if(v) out.push(f.title + "：" + fmtDate(new Date(v + "T00:00:00")));
+}else{
+var d = customValue(f);
+if(d.date) out.push(f.title + "：" + fmtDT(new Date(d.date + "T" + d.time + ":00")));
+}
+});
+return out;
+}
+function renderCustomFields(){
+var wrap = $("customFields");
+wrap.innerHTML = "";
+if(!configReady){
+var lf = document.createElement("div");
+lf.className = "field";
+lf.appendChild(loadingEl("追加項目を読み込み中…"));
+wrap.appendChild(lf);
+$("agreeNum").textContent = "8";
+return;
+}
+var fields = customFieldsList();
+var valid = {};
+fields.forEach(function(f){ valid[f.id] = true; });
+Object.keys(state.custom).forEach(function(id){ if(!valid[id]) delete state.custom[id]; });
+$("agreeNum").textContent = String(8 + fields.length);
+fields.forEach(function(f, idx){
+if(state.custom[f.id] === undefined){
+if(f.type === "choice") state.custom[f.id] = f.required && f.options.length ? f.options[0].label : "";
+else if(f.type === "date") state.custom[f.id] = f.role ? roleDefaultDateTime(f.role).date : "";
+else state.custom[f.id] = f.role ? roleDefaultDateTime(f.role) : { date:"", time:"20:00" };
+}
+if(f.type === "choice") state.custom[f.id] = customValue(f);
+var box = document.createElement("div");
+box.className = "field";
+var h = document.createElement("h3");
+h.className = "field-title";
+var num = document.createElement("i");
+num.className = "field-num";
+num.textContent = String(8 + idx);
+var ttl = document.createElement("span");
+ttl.textContent = f.title;
+var req = document.createElement("span");
+req.className = "req";
+req.textContent = f.required ? "必須" : "任意";
+h.appendChild(num); h.appendChild(ttl); h.appendChild(req);
+box.appendChild(h);
+if(f.note){
+var note = document.createElement("p");
+note.className = "hint";
+note.style.margin = "0 0 10px";
+note.textContent = f.note;
+box.appendChild(note);
+}
+if(f.type === "choice"){
+var pills = document.createElement("div");
+pills.className = "pills";
+pills.setAttribute("role","group");
+pills.setAttribute("aria-label", f.title);
+var opts = f.required ? f.options : [{ label:"選択しない", fee:0, note:"", none:true }].concat(f.options);
+opts.forEach(function(o){
+var value = o.none ? "" : o.label;
+var b = document.createElement("button");
+b.type = "button";
+b.className = "pill";
+b.dataset.value = value;
+b.setAttribute("aria-pressed", state.custom[f.id] === value ? "true" : "false");
+b.textContent = o.label;
+var smallText = o.note || "";
+if(o.fee) smallText = smallText ? smallText + " ・ +" + yen(o.fee) : "+" + yen(o.fee);
+if(smallText){
+var sm = document.createElement("small");
+sm.textContent = smallText;
+b.appendChild(sm);
+}
+b.addEventListener("click", function(){
+state.custom[f.id] = value;
+Array.prototype.forEach.call(pills.children, function(c){
+c.setAttribute("aria-pressed", c.dataset.value === value ? "true" : "false");
+});
+update();
+});
+pills.appendChild(b);
+});
+box.appendChild(pills);
+}else if(f.type === "date"){
+var lab = document.createElement("label");
+lab.className = "flabel";
+lab.textContent = f.title;
+box.appendChild(lab);
+var input = document.createElement("input");
+input.type = "date";
+input.value = customValue(f);
+input.setAttribute("aria-label", f.title);
+input.addEventListener("input", function(){ state.custom[f.id] = input.value; update(); });
+input.addEventListener("change", function(){ state.custom[f.id] = input.value; update(); });
+box.appendChild(input);
+}else{
+var cur = customValue(f);
+var row = document.createElement("div");
+row.className = "row2";
+var dWrap = document.createElement("div");
+var dLab = document.createElement("label");
+dLab.className = "flabel";
+dLab.textContent = f.title + "（日付）";
+var dInput = document.createElement("input");
+dInput.type = "date";
+dInput.value = cur.date;
+dInput.setAttribute("aria-label", f.title + "の日付");
+dWrap.appendChild(dLab); dWrap.appendChild(dInput);
+var tWrap = document.createElement("div");
+var tLab = document.createElement("label");
+tLab.className = "flabel";
+tLab.textContent = f.title + "（時刻・30分単位）";
+var tSel = document.createElement("select");
+tSel.setAttribute("aria-label", f.title + "の時刻");
+for(var hh=0;hh<24;hh++){
+["00","30"].forEach(function(mm){
+var op = document.createElement("option");
+op.value = op.textContent = pad(hh) + ":" + mm;
+tSel.appendChild(op);
+});
+}
+tSel.value = cur.time;
+tWrap.appendChild(tLab); tWrap.appendChild(tSel);
+function onDT(){ state.custom[f.id] = { date:dInput.value, time:tSel.value }; update(); }
+dInput.addEventListener("input", onDT);
+dInput.addEventListener("change", onDT);
+tSel.addEventListener("input", onDT);
+tSel.addEventListener("change", onDT);
+row.appendChild(dWrap); row.appendChild(tWrap);
+box.appendChild(row);
+}
+wrap.appendChild(box);
+});
+}
 function renderAgreement(){
 var agr = CONFIG.agreement || DEFAULT_CONFIG.agreement;
 $("agreeTitle").textContent = agr.title;
@@ -774,11 +1027,14 @@ $("agreeCheck").disabled = true;
 $("agreeHint").textContent = "同意書を開いて「内容を確認しました」を押すと、同意チェックができるようになります。";
 }
 function renderAll(){
+renderTitles();
 renderAgreement();
 renderFleet();
 buildPills($("plans"), PLANS, "plan", function(){ setReturnFromPlan();});
 buildPills($("insurances"), INSURANCES, "insurance", null);
 renderExtras();
+renderPlaces();
+renderCustomFields();
 }
 
 /* --- agreement dialog --- */
@@ -910,10 +1166,14 @@ var base = Math.round(baseFull * plan.rate);
 var discount = baseFull - base;
 var insFee = Math.round(ins.monthly * rentalDays / 30 / 100) * 100;
 var extrasFee = chosenExtras.reduce(function(s,e){ return s + e.fee;},0);
-var total = car ? base + insFee + extrasFee : 0;
+var customFee = 0;
+customFieldsList().forEach(function(f){
+if(f.type === "choice"){ var o = customChoiceOption(f); if(o) customFee += o.fee; }
+});
+var total = car ? base + insFee + extrasFee + customFee : 0;
 
 var num = bookingNumber(username + "|" + userid + "|" + (car ? car.id : "none") + "|" + plan.id + "|" + ins.id + "|" +
-(pick? pick.toISOString(): "") + "|" + (ret? ret.toISOString(): ""), pick);
+(pick? pick.toISOString(): "") + "|" + (ret? ret.toISOString(): "") + "|" + JSON.stringify(state.custom), pick);
 
 /* summary */
 $("sumNum").textContent = "予約番号（仮）：" + num;
@@ -931,6 +1191,11 @@ lines += '<div class="line-row"><span>保険：' + escapeHtml(ins.label) + (ins.
 chosenExtras.forEach(function(e){
 lines += '<div class="line-row"><span>' + escapeHtml(e.label) + '</span><span>' + yen(e.fee) + '</span></div>';
 });
+customFieldsList().forEach(function(f){
+if(f.type !== "choice") return;
+var o = customChoiceOption(f);
+if(o && o.fee) lines += '<div class="line-row"><span>' + escapeHtml(f.title) + '：' + escapeHtml(o.label) + '</span><span>' + yen(o.fee) + '</span></div>';
+});
 }
 $("sumLines").innerHTML = lines;
 $("sumTotal").innerHTML = total.toLocaleString("ja-JP") + "<small> 円</small>";
@@ -938,12 +1203,18 @@ $("barTotal").textContent = yen(total);
 
 /* readiness */
 var missing = [];
+if(!configReady) missing.push("設定を読み込み中です。少し待ってからもう一度確認してください");
 if(!CONFIG.accepting) missing.push("現在、予約受付を停止しています。受付再開までお待ちください");
 if(!car) missing.push("現在、予約できる車種がありません（貸出中・整備中・非表示のみ）");
 if(!username && !userid) missing.push("CPM2のユーザー名かユーザーIDのどちらかを入力してください");
 if(!periodOk) missing.push("返却日時を貸出日時より後に設定してください");
 if(periodOk && (rentalDays < plan.days || rentalDays % plan.days !== 0)) missing.push(plan.label + "プランは" + plan.days + "日単位（" + plan.days + "日・" + (plan.days*2) + "日・" + (plan.days*3) + "日…）で選んでください");
 if(!pay) missing.push("支払い日時（契約開始日）を設定してください");
+customFieldsList().forEach(function(f){
+if(!f.required) return;
+if(f.type === "date" && !customValue(f)) missing.push(f.title + "を設定してください");
+if(f.type === "datetime" && !customValue(f).date) missing.push(f.title + "を設定してください");
+});
 if(!agreed) missing.push("免責同意書を開いて内容を確認し、同意チェックを入れてください");
 var ready = missing.length === 0;
 $("copyBtn").disabled =!ready;
@@ -968,6 +1239,13 @@ var text = [
 "料金目安：合計 " + yen(total) + "（ゲーム内通貨・仮設定／要確認）",
 "免責同意書：同意済み（署名：" + identity + "）"
 ];
+var customLines = customTextLines();
+if(customLines.length){
+var totalIdx = -1;
+for(var ti=0;ti<text.length;ti++) if(text[ti].indexOf("料金目安：") === 0) totalIdx = ti;
+if(totalIdx !== -1) text.splice.apply(text, [totalIdx, 0].concat(customLines));
+else text = text.concat(customLines);
+}
 var agrNow = CONFIG.agreement || {};
 if(agrNow.version){
 text.push("同意書バージョン：" + agrNow.version +
