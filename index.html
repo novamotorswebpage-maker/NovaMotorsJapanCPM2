@@ -301,9 +301,7 @@ footer{border-top:1px solid var(--linesoft);margin-top:44px;padding:26px 0 10px;
 <div class="spacer"></div>
 <label class="flabel" for="place">受け渡し場所</label>
 <select id="place">
-<option>NOVA指定駐車場</option>
-<option>市街地の駐車場</option>
-<option>高速道路のサービスエリア</option>
+<option>マクド</option>
 <option>希望地点（要相談）</option>
 </select>
 <div class="spacer"></div>
@@ -446,6 +444,7 @@ extras: [
 { id:"fuel", label:"満タン返し不要", fee:8000},
 { id:"priority", label:"延長の優先権", fee:3000}
 ],
+places: ["マクド", "希望地点（要相談）"],
 agreement: {
 title: "NOVA MOTORS 免責同意書（もどき）",
 body: "第1条（契約の性質）\n本同意書は、ゲーム内カーリース会社「NOVA MOTORS」の趣味用レンタカー貸し出しに関する取り決めです。料金はすべてゲーム内通貨で支払うものとし、現実のお金・個人情報は一切扱いません。予約は、申込文へのスタッフの「予約確定」の返信をもって成立します。\n\n第2条（事故・破損と自己負担）\n貸出期間中に事故・接触・破損が発生した場合は、その場でスタッフへ連絡してください。修理費の自己負担割合は保険プランにより、プラン1は80％、プラン2は40％、プラン3は0％を仮設定とします。連絡のないまま返却された破損は、査定時に発見された時点で自己負担の対象となります。\n\n第3条（走行距離と距離超過）\n走行距離の目安は1日あたり100km（仮設定）とします。超過した場合は距離超過料金が発生します。保険プラン2では距離超過料金が1,000円引き、プラン3では1契約につき1回、走行距離が+10kmされます。\n\n第4条（無断延長・返却遅延）\n延長を希望する場合は、返却予定時刻の前までにスタッフへ相談してください。無断延長・返却遅延があった場合は、遅延時間に応じた追加料金（仮設定）が発生する場合があります。連絡が取れない状態が続く場合、次回以降の貸し出しをお断りすることがあります。\n\n第5条（禁止行為）\n車両の無断転貸・売却、スタッフに無断での改造やバイナル・カラーの変更、故意の破損、他のプレイヤーへの迷惑行為への使用は禁止します。禁止行為が確認された場合、契約は即時終了となり、修理・原状回復の費用は自己負担となります。\n\n第6条（返却時の査定方法）\n返却時はスタッフと一緒に車両の状態（傷・破損・燃料）と走行距離を確認します。貸出時と返却時のスクリーンショットを残す場合があります。査定結果に納得できない場合は、その場でスタッフと相談してください。\n\n第7条（キャンセル）\n貸出開始前までに連絡いただければ、キャンセル料金はかかりません。無断キャンセルが続く場合、次回以降の予約をお断りすることがあります。\n\n第8条（その他）\n車種・料金・各プランの内容は仮設定であり、スタッフの確認により変更される場合があります。本同意書の内容は、ゲームを楽しむための目安として、双方が気持ちよく遊べるよう運用します。",
@@ -457,7 +456,7 @@ updatedAt: ""
 
 function cloneConfig(c){ return JSON.parse(JSON.stringify(c)); }
 var CONFIG = cloneConfig(DEFAULT_CONFIG);
-var CARS = CONFIG.cars, PLANS = CONFIG.plans, INSURANCES = CONFIG.insurances, EXTRAS = CONFIG.extras;
+var CARS = CONFIG.cars, PLANS = CONFIG.plans, INSURANCES = CONFIG.insurances, EXTRAS = CONFIG.extras, PLACES = CONFIG.places;
 var CAR_STATUS_LABEL = { available:"受付中", rented:"貸出中", maintenance:"整備中", hidden:"非表示" };
 
 var state = { car:"m5", plan:"weekly", insurance:"p2", extras:{}, payTouched:false};
@@ -558,13 +557,23 @@ var label = cleanStr(x.label,60); if(!label) return;
 var fee = cleanNum(x.fee,0,10000000); if(fee === null) return;
 extras.push({ id:idOf(x.id,"extra",i), label:label, fee:Math.round(fee) });
 });
+var places = [];
+var seenPlace = {};
+(Array.isArray(raw.places) ? raw.places : []).slice(0,20).forEach(function(v){
+if(typeof v !== "string") return;
+var name = cleanStr(v,40);
+if(!name || seenPlace[name]) return;
+seenPlace[name] = true;
+places.push(name);
+});
+if(!places.length) places = DEFAULT_CONFIG.places.slice();
 if(!plans.length || !insurances.length) return null;
 var agr = (raw.agreement && typeof raw.agreement === "object") ? raw.agreement : {};
 var agrBody = String(agr.body == null ? "" : agr.body).trim().slice(0,8000);
 return {
 notice: cleanStr(raw.notice,200),
 accepting: raw.accepting !== false,
-cars: cars, plans: plans, insurances: insurances, extras: extras,
+cars: cars, plans: plans, insurances: insurances, extras: extras, places: places,
 agreement: {
 title: cleanStr(agr.title,80) || DEFAULT_CONFIG.agreement.title,
 body: agrBody || DEFAULT_CONFIG.agreement.body,
@@ -594,7 +603,7 @@ oldAgreement.body !== cfg.agreement.body ||
 oldAgreement.version !== cfg.agreement.version;
 CONFIG = cfg;
 if(agreementChanged) resetAgreementConfirmation();
-CARS = cfg.cars; PLANS = cfg.plans; INSURANCES = cfg.insurances; EXTRAS = cfg.extras;
+CARS = cfg.cars; PLANS = cfg.plans; INSURANCES = cfg.insurances; EXTRAS = cfg.extras; PLACES = cfg.places;
 var banner = $("noticeBanner");
 if(cfg.notice){ banner.textContent = cfg.notice; banner.hidden = false; }
 else { banner.textContent = ""; banner.hidden = true; }
@@ -760,8 +769,22 @@ $("agreeCheck").checked = false;
 $("agreeCheck").disabled = true;
 $("agreeHint").textContent = "同意書を開いて「内容を確認しました」を押すと、同意チェックができるようになります。";
 }
+function renderPlaces(){
+var sel = $("place");
+var current = sel.value;
+var list = (Array.isArray(PLACES) && PLACES.length) ? PLACES : DEFAULT_CONFIG.places;
+sel.innerHTML = "";
+list.forEach(function(name){
+var o = document.createElement("option");
+o.value = name;
+o.textContent = name;
+sel.appendChild(o);
+});
+sel.value = (list.indexOf(current) !== -1) ? current : list[0];
+}
 function renderAll(){
 renderAgreement();
+renderPlaces();
 renderFleet();
 buildPills($("plans"), PLANS, "plan", function(){ setReturnFromPlan();});
 buildPills($("insurances"), INSURANCES, "insurance", null);
