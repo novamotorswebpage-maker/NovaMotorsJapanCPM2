@@ -72,6 +72,8 @@ h2{font-size:clamp(24px,5vw,32px);font-weight:900;margin:0 0 6px;letter-spacing:
 .car-spec{display:block;color:var(--muted);font-size:13px;margin-bottom:12px}
 .car-price{display:block;font-size:15px}
 .car-price b{font-size:21px;font-weight:900;color:var(--goldb)}
+.car-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:12px;background:var(--panel2)}
+.car-noimg{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;border:1px dashed var(--line);border-radius:10px;margin-bottom:12px;color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.14em;background:var(--panel2)}
 .car-picked{position:absolute;top:14px;right:14px;font-size:11.5px;font-weight:900;color:#17130a;background:var(--gold);border-radius:999px;padding:3px 10px;display:none}
 .car[aria-pressed="true"] .car-picked{display:block}
 
@@ -373,12 +375,12 @@ var DEFAULT_CONFIG = {
 notice: "",
 accepting: true,
 cars: [
-{ id:"m5", cls:"FLAGSHIP SEDAN", name:"BMW M5（G90）", spec:"PHEVセダン ・ 5名 ・ 癖のないハンドリング", price:30000, status:"available"},
-{ id:"m6", cls:"GRAND COUPE", name:"BMW M6 クーペ", spec:"クーペ ・ 4名 ・ 存在感のある一台", price:45000, status:"available"},
-{ id:"range", cls:"LUXURY SUV", name:"レンジローバー", spec:"SUV ・ 5名 ・ ゆったり長距離向き", price:40000, status:"available"},
-{ id:"amg", cls:"SPORTS", name:"メルセデスAMG GT", spec:"スポーツ ・ 2名 ・ 加速を楽しみたい人へ", price:55000, status:"available"},
-{ id:"porsche", cls:"SPORTS", name:"ポルシェ 911 ターボS", spec:"スポーツ ・ 4名 ・ 速さと扱いやすさ", price:60000, status:"available"},
-{ id:"lambo", cls:"SUPER CAR", name:"ランボルギーニ ウラカン", spec:"スーパーカー ・ 2名 ・ 特別な日用", price:90000, status:"available"}
+{ id:"m5", cls:"FLAGSHIP SEDAN", name:"BMW M5（G90）", spec:"PHEVセダン ・ 5名 ・ 癖のないハンドリング", price:30000, status:"available", image:""},
+{ id:"m6", cls:"GRAND COUPE", name:"BMW M6 クーペ", spec:"クーペ ・ 4名 ・ 存在感のある一台", price:45000, status:"available", image:""},
+{ id:"range", cls:"LUXURY SUV", name:"レンジローバー", spec:"SUV ・ 5名 ・ ゆったり長距離向き", price:40000, status:"available", image:""},
+{ id:"amg", cls:"SPORTS", name:"メルセデスAMG GT", spec:"スポーツ ・ 2名 ・ 加速を楽しみたい人へ", price:55000, status:"available", image:""},
+{ id:"porsche", cls:"SPORTS", name:"ポルシェ 911 ターボS", spec:"スポーツ ・ 4名 ・ 速さと扱いやすさ", price:60000, status:"available", image:""},
+{ id:"lambo", cls:"SUPER CAR", name:"ランボルギーニ ウラカン", spec:"スーパーカー ・ 2名 ・ 特別な日用", price:90000, status:"available", image:""}
 ],
 plans: [
 { id:"m1", label:"1ヶ月プラン", days:30, rate:0.6, note:"30日間 ・ 40%OFF", desc:"30日間のカーリースプランです。基本料金が40%OFFになります。利用開始日はスタッフと相談して決めます。"},
@@ -470,6 +472,13 @@ var n = Number(v);
 if(!isFinite(n)) return null;
 return Math.min(max, Math.max(min, n));
 }
+function cleanImage(v){
+var s = cleanStr(v,500);
+if(!s) return "";
+if(/^https:\/\/[^\s"'<>]+$/i.test(s)) return s;
+if(/^[A-Za-z0-9_.\/-]+$/.test(s) && s.indexOf("..") === -1 && s.charAt(0) !== "/") return s;
+return "";
+}
 function sanitizeClientConfig(raw){
 if(!raw || typeof raw !== "object") return null;
 if(!Array.isArray(raw.cars) || !Array.isArray(raw.plans) || !Array.isArray(raw.insurances)) return null;
@@ -488,7 +497,7 @@ var name = cleanStr(c.name,60); if(!name) return;
 var price = cleanNum(c.price,0,10000000); if(price === null) return;
 var status = CAR_STATUS_LABEL.hasOwnProperty(c.status) ? c.status : "available";
 cars.push({ id:idOf(c.id,"car",i), cls:cleanStr(c.cls,40), name:name,
-  spec:cleanStr(c.spec,120), price:Math.round(price), status:status });
+  spec:cleanStr(c.spec,120), price:Math.round(price), status:status, image:cleanImage(c.image) });
 });
 var plans = [];
 raw.plans.slice(0,20).forEach(function(p,i){
@@ -697,6 +706,7 @@ b.setAttribute("aria-label", c.name + "、" + c.spec + "、1日" + yen(c.price) 
 (unavailable ? "、" + CAR_STATUS_LABEL[c.status] + "のため選択できません" : ""));
 b.innerHTML =
 '<span class="car-picked" aria-hidden="true">選択中</span>' +
+(c.image ? '<img class="car-img" src="' + escapeHtml(c.image) + '" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;car-noimg&quot;>画像なし</span>\'">' : '<span class="car-noimg">画像なし</span>') +
 (unavailable ? '<span class="car-status">' + escapeHtml(CAR_STATUS_LABEL[c.status]) + '</span>' : '') +
 '<span class="car-cls">' + escapeHtml(c.cls) + '</span>' +
 '<span class="car-name">' + escapeHtml(c.name) + '</span>' +
