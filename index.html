@@ -61,7 +61,14 @@ a{color:var(--blue)}
 .cta-sub:hover{background:rgba(255,255,255,.16)}
 .header-cta{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font-weight:900;font-size:14.5px;border-radius:999px;padding:11px 22px;text-decoration:none;box-shadow:inset 0 -3px 0 var(--yellow);white-space:nowrap}
 .header-cta:hover{background:var(--blue-d)}
-@media (max-width:560px){.header-cta{padding:9px 14px;font-size:13px}}
+@media (max-width:560px){
+.header-in{gap:8px;min-height:60px}
+.logo{font-size:16.5px;gap:7px;letter-spacing:.02em}
+.logo svg{width:34px;height:23px}
+.header-cta{padding:8px 13px;font-size:12.5px;gap:5px}
+.burger{width:40px;height:44px;flex:none}
+.burger i{width:23px}
+}
 .sec-line{display:inline-block;width:56px;height:5px;border-radius:3px;background:var(--yellow);vertical-align:middle;margin-left:14px}
 .hero-nav{position:absolute;z-index:2;left:0;right:0;bottom:22px}
 .hero-nav .wrap{display:flex;align-items:center;gap:14px}
@@ -101,6 +108,24 @@ a.card:hover{border-color:var(--blue);box-shadow:0 6px 22px rgba(11,42,91,.1)}
 .campaign-body h3{margin:0 0 10px;font-size:clamp(22px,4.5vw,34px);font-weight:900;line-height:1.35}
 .campaign-body p{margin:0;font-size:14px;color:rgba(255,255,255,.92)}
 .campaign-body .go{display:inline-block;margin-top:18px;background:var(--yellow);color:#1c1a14;font-weight:900;border-radius:999px;padding:11px 24px;font-size:14.5px}
+.campaign-hero{border-top:6px solid var(--yellow)}
+.campaign-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.campaign-badges .tag{margin-bottom:0}
+.campaign-badges .tag-outline{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.55)}
+.campaign-body{max-width:760px}
+.campaign-body .campaign-lead{font-size:15px;line-height:1.8;margin-bottom:14px}
+.campaign-meta{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:13px;color:rgba(255,255,255,.92);margin-bottom:6px}
+.campaign-meta b{color:var(--yellow)}
+.campaign-note-static{font-size:13px;color:rgba(255,255,255,.92)}
+.campaign-cta{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:20px}
+.campaign-cta .go{margin-top:0;border-radius:16px;padding:16px 28px;font-size:16px}
+.campaign-cta small{font-size:11.5px;color:rgba(255,255,255,.85)}
+.booking-success{text-align:center;padding:26px 6px 10px}
+.booking-success .ok-ic{width:64px;height:64px;border-radius:50%;background:#d9f2e4;color:#0d8a4d;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;margin:0 auto 16px}
+.booking-success h4{margin:0 0 8px;font-size:20px;font-weight:900}
+.booking-success p{margin:0 0 6px;color:var(--muted);font-size:14.5px;line-height:1.8}
+.quick-wrap{position:relative;z-index:5;margin-top:-34px;background:#fff;border-radius:18px;box-shadow:0 14px 34px rgba(11,42,91,.16);padding:18px}
+@media (max-width:680px){.quick-wrap{margin-top:-24px;padding:14px}}
 /* lineup */
 .fleet{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:600px){.fleet{grid-template-columns:1fr}}
@@ -176,6 +201,40 @@ dialog::backdrop{background:rgba(7,32,74,.6)}
 .soon h3{margin:0 0 12px}
 .soon p{color:var(--muted);font-size:14.5px;margin:0 0 8px}
 .soon .copybtn{margin-top:18px}
+/* 本家風モーダル意匠 */
+dialog{border:none;border-radius:16px;box-shadow:0 24px 70px rgba(4,20,48,.45)}
+dialog::backdrop{background:rgba(7,32,74,.62);backdrop-filter:blur(3px)}
+.modal{width:min(560px,calc(100vw - 24px));max-height:90svh;overflow:auto;border-radius:16px;padding:0}
+.modal-wide{width:min(760px,calc(100vw - 24px))}
+.modal-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--blue-d);color:#fff;padding:18px 22px;border-bottom:4px solid var(--yellow)}
+.modal-head h3{margin:0;font-size:20px;font-weight:900;line-height:1.35}
+.modal-head .modal-x{position:static;flex:none;width:40px;height:40px;background:rgba(255,255,255,.14);color:#fff}
+.modal-head .modal-x:hover{background:rgba(255,255,255,.28)}
+.modal-body{padding:24px 26px 28px}
+@media (max-width:520px){.modal-body{padding:20px 18px 24px}.modal-head{padding:16px 18px}.modal-head h3{font-size:18px}}
+.modal .flabel{color:var(--blue-d);font-weight:900;font-size:14px;margin:18px 0 7px}
+.modal .flabel:first-of-type{margin-top:2px}
+.req{color:#e0a800;font-weight:900;margin-left:3px}
+.modal input[type=text],.modal input[type=date],.modal select,.modal textarea{background:#f7f9fc;border:1px solid #d5dde8;border-radius:9px;min-height:50px}
+.modal textarea{min-height:96px}
+.modal .row2{grid-template-columns:1fr 1fr}
+@media (max-width:520px){.modal .row2{grid-template-columns:1fr 1fr;gap:10px}}
+.submitbtn{width:100%;min-height:56px;margin-top:22px;border:none;border-radius:11px;background:var(--blue-d);color:#fff;font-weight:900;font-size:16.5px;box-shadow:inset 0 -4px 0 var(--yellow)}
+.submitbtn:hover{background:var(--blue)}
+.copy-guide{background:var(--blue-l);border-radius:10px;padding:12px 15px;font-size:13.5px;font-weight:700;color:var(--blue-d);margin:18px 0 0}
+.modal .apply-preview{margin-top:14px}
+.modal .apply-preview summary{cursor:pointer;font-weight:900;color:var(--blue);font-size:13.5px}
+.pop-cards{display:grid;gap:12px;margin-top:6px}
+.pop-card{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;color:var(--ink)}
+.pop-card:hover{border-color:var(--blue);box-shadow:0 6px 20px rgba(11,42,91,.1)}
+.pop-card .tag{display:inline-block;background:var(--blue-l);color:var(--blue);font-size:11.5px;font-weight:900;border-radius:999px;padding:3px 11px;margin-bottom:9px}
+.pop-card h4{margin:0 0 6px;font-size:17px;font-weight:900}
+.pop-card p{margin:0;color:var(--muted);font-size:14px}
+.pop-card .go{display:block;margin-top:10px;color:var(--blue);font-weight:900;font-size:14px}
+.pop-lead{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+.company-table{width:100%;border-collapse:collapse;font-size:14.5px}
+.company-table th,.company-table td{border-bottom:1px solid var(--line);padding:13px 10px;text-align:left;vertical-align:top}
+.company-table th{width:32%;color:var(--blue-d);font-weight:900;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -191,13 +250,13 @@ dialog::backdrop{background:rgba(7,32,74,.6)}
 </div>
 <nav class="main-nav" id="mainNav" aria-label="メインメニュー">
 <div class="wrap">
-<a href="#" data-open-lineup>ラインアップ</a>
-<a href="#" data-open-lineup>中古車</a>
-<a href="#service">サービス・整備</a>
-<a href="#store">店舗検索</a>
-<a href="#pickup">キャンペーン</a>
+<a href="#" data-open-info="lineup">ラインアップ</a>
+<a href="#" data-open-info="used">中古車</a>
+<a href="#" data-open-info="service">サービス・整備</a>
+<a href="#" data-open-info="store">店舗検索</a>
+<a href="#" data-open-info="campaign">キャンペーン</a>
 <a href="#" data-open-order>受注購入</a>
-<a href="#company">企業情報</a>
+<a href="#" data-open-info="company">企業情報</a>
 </div>
 </nav>
 </header>
@@ -210,7 +269,7 @@ dialog::backdrop{background:rgba(7,32,74,.6)}
 <span class="badge-pill badge-yellow">⚡ NEW MOBILITY LIFE</span>
 <h1>すべての人に、自由な移動の喜びを。</h1>
 <p>CPM MOBILITYは、最新の電動車から安心のアフターサポートまで、あなたの毎日を豊かに彩る総合モビリティパートナーです。</p>
-<span class="cta-row"><a class="cta" href="#" data-open-lineup>ラインアップを見る →</a><a class="cta-sub" href="#" data-open-contact="trial">試乗を予約する</a></span>
+<span class="cta-row"><a class="cta" href="#" data-open-info="lineup">ラインアップを見る →</a><a class="cta-sub" href="#" data-open-contact="trial">試乗を予約する</a></span>
 </div>
 </div>
 <div class="slide">
@@ -220,7 +279,7 @@ dialog::backdrop{background:rgba(7,32,74,.6)}
 <span class="badge-pill badge-white">🌿 期間限定イベント</span>
 <h2>新型EV・ハイブリッド試乗フェア開催中</h2>
 <p>圧倒的な静粛性とスムーズな加速を、ぜひ店頭でご体感ください。期間中、ご試乗でオリジナルグッズをプレゼント。</p>
-<span class="cta-row"><a class="cta" href="#" data-open-contact="trial">試乗を予約する</a><a class="cta-sub" href="#pickup">キャンペーン詳細</a></span>
+<span class="cta-row"><a class="cta" href="#" data-open-contact="trial">試乗を予約する</a><a class="cta-sub" href="#" data-open-info="campaign">キャンペーン詳細</a></span>
 </div>
 </div>
 <div class="slide">
@@ -230,7 +289,7 @@ dialog::backdrop{background:rgba(7,32,74,.6)}
 <span class="badge-pill badge-yellow">SAFETY &amp; TRUST</span>
 <h2>買ったあともずっと、安心のトータルサポート</h2>
 <p>車検・定期点検から自動車保険、サブスクリプションまで。経験豊富なプロスタッフがお客様のカーライフを支えます。</p>
-<span class="cta-row"><a class="cta" href="#service">サービスを見る →</a><a class="cta-sub" href="#store">お近くの店舗を探す</a></span>
+<span class="cta-row"><a class="cta" href="#" data-open-info="service">サービスを見る →</a><a class="cta-sub" href="#" data-open-info="store">お近くの店舗を探す</a></span>
 </div>
 </div>
 </div>
@@ -244,15 +303,15 @@ dialog::backdrop{background:rgba(7,32,74,.6)}
 <main class="wrap">
 <div class="notice-banner" id="noticeBanner" role="status" hidden></div>
 
-<section aria-label="クイックメニュー">
-<div class="quick">
+<section aria-label="クイックメニュー" style="padding-top:0">
+<div class="quick-wrap"><div class="quick">
 <a class="tile" href="#" data-open-contact="trial"><span class="tile-ic"><svg width="36" height="36" viewBox="0 0 24 24" fill="#1d4fa3" aria-hidden="true"><path d="M5.2 11 6.6 6.8A2 2 0 0 1 8.5 5.4h7a2 2 0 0 1 1.9 1.4L18.8 11H19a2 2 0 0 1 2 2v4h-2.2a2.8 2.8 0 0 1-5.5 0H10.7a2.8 2.8 0 0 1-5.5 0H3v-4a2 2 0 0 1 2-2h.2Zm2.1-1h9.4l-.9-2.7a1 1 0 0 0-.9-.6H9.1a1 1 0 0 0-.9.6L7.3 10ZM6.8 16.6a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8Zm10.4 0a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8Z"/></svg></span>試乗予約</a>
-<a class="tile" href="#store"><span class="tile-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="#1d4fa3" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7Zm0 9.5A2.5 2.5 0 1 0 12 6.5a2.5 2.5 0 0 0 0 5Z"/></svg></span>店舗検索</a>
+<a class="tile" href="#" data-open-info="store"><span class="tile-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="#1d4fa3" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7Zm0 9.5A2.5 2.5 0 1 0 12 6.5a2.5 2.5 0 0 0 0 5Z"/></svg></span>店舗検索</a>
 <a class="tile" href="#" data-open-contact="service"><span class="tile-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="#1d4fa3" aria-hidden="true"><path d="M21.7 6.3a6 6 0 0 1-7.9 5.6L7 18.7a2.1 2.1 0 0 1-3-3l6.8-6.8A6 6 0 0 1 16.4 1l-2.7 2.7 2.4 2.4 2.7-2.7c1.7 0 3 1.2 2.9 2.9Z"/></svg></span>車検・点検</a>
-<a class="tile" href="#" data-open-lineup><span class="tile-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1d4fa3" stroke-width="2.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21" stroke-linecap="round"/></svg></span>中古車を探す</a>
+<a class="tile" href="#" data-open-info="used"><span class="tile-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1d4fa3" stroke-width="2.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21" stroke-linecap="round"/></svg></span>中古車を探す</a>
 <a class="tile" href="#" data-open-contact="catalog"><span class="tile-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="#1d4fa3" aria-hidden="true"><path d="M12 5.5C10.3 3.9 7.8 3 4.5 3H3v16h1.5c3.3 0 5.8.9 7.5 2.5 1.7-1.6 4.2-2.5 7.5-2.5H21V3h-1.5c-3.3 0-5.8.9-7.5 2.5Zm0 13.2V7.6c1.5-1.3 3.7-2 6.5-2.1v11c-2.8.1-5 .8-6.5 2.2Zm-6.5-2.2v-11c2.8.1 5 .8 6.5 2.1v11.1c-1.5-1.4-3.7-2.1-6.5-2.2Z"/></svg></span>カタログ請求</a>
 <a class="tile" href="#" data-open-contact="other"><span class="tile-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1d4fa3" stroke-width="2.2" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span>お問い合わせ</a>
-</div>
+</div></div>
 </section>
 
 <section id="pickup">
@@ -261,51 +320,20 @@ dialog::backdrop{background:rgba(7,32,74,.6)}
 <p class="kicker">PICK UP</p>
 <h2 class="sec">おすすめフェア・キャンペーン<span class="sec-line" aria-hidden="true"></span></h2>
 </div>
-<a class="more-link" href="#pickup">一覧を見る &gt;</a>
+<a class="more-link" href="#" data-open-info="campaign">一覧を見る &gt;</a>
 </div>
-<a class="campaign-hero" id="campaignHero" href="#" data-open-lineup>
+<a class="campaign-hero" id="campaignHero" href="#" data-open-contact="purchase" aria-label="キャンペーンに応募・相談する">
 <img id="campaignImg" alt="" referrerpolicy="no-referrer">
 <span class="campaign-body">
-<span class="tag">期間限定キャンペーン</span>
-<h3 id="campaignTitle">新車購入検討中の方には、抽選で1名様に20万円分の外観オプションをプレゼント！</h3>
-<p id="campaignNote">（装着しなかった場合のみ現金でのお渡しです）</p>
-<span class="go">ラインナップを見る →</span>
+<span class="campaign-badges"><span class="tag">👑 SPECIAL CAMPAIGN</span><span class="tag tag-outline">抽選で1名様限定</span></span>
+<h3 id="campaignTitle">今なら新車購入検討で抽選で1名様に20万円があたる！</h3>
+<p class="campaign-lead">CPM MOBILITYでは、期間中に新車のご購入をご検討・ご相談いただいたお客様の中から、抽選で1名様に20万円をプレゼントする特別キャンペーンを実施中です。</p>
+<span class="campaign-meta"><span><b>✓</b> 対象：新車購入検討・見積り・試乗予約</span><span><b>ⓘ</b> ※詳細は店頭スタッフまたは予約フォームにてご案内</span></span>
+<p class="campaign-note-static">20万円分の外観オプションをプレゼント（装着しなかった場合のみ現金でのお渡しです）</p>
+<p id="campaignNote"></p>
+<span class="campaign-cta"><span class="go">📅 キャンペーンに応募・相談する</span><small>クリックで予約・応募フォームが開きます</small></span>
 </span>
 </a>
-<div class="cards">
-<a class="card" href="#" data-open-contact="trial"><span class="tag">期間限定イベント</span><h3>新型EV・ハイブリッド試乗フェア</h3><p>静粛性とスムーズな加速を店頭でご体感ください。ご試乗でオリジナルグッズをプレゼント。</p><span class="go">試乗を予約する →</span></a>
-<a class="card" href="#" data-open-lineup><span class="tag">相談会</span><h3>お車選び相談会</h3><p>用途やご予算に合った一台を、スタッフがご提案します。</p><span class="go">ラインナップを見る →</span></a>
-<a class="card" href="#service"><span class="tag">SAFETY &amp; TRUST</span><h3>トータルサポート</h3><p>車検・定期点検から自動車保険、サブスクリプションまで、買ったあともずっと安心。</p><span class="go">サービスを見る →</span></a>
-</div>
-</section>
-
-<section id="lineup" hidden>
-<p class="kicker">LINEUP</p>
-<h2 class="sec">ラインナップ</h2>
-<p class="lead">販売車両のご紹介です。価格・在庫状況の詳細はスタッフへお問い合わせください。カードを押すと試乗・来店予約の申込文にその車種が入ります。</p>
-<div class="fleet" id="fleet"></div>
-</section>
-
-<section id="service">
-<p class="kicker">SERVICE</p>
-<h2 class="sec">サービス</h2>
-<p class="lead">買ったあともずっと、安心のトータルサポート。経験豊富なプロスタッフがお客様のカーライフを支えます。</p>
-<div class="cards cards4">
-<div class="card"><span class="tag">整備</span><h3>車検・定期点検</h3><p>定期点検から車検まで、プロスタッフが確かな技術でお車のコンディションを守ります。</p></div>
-<div class="card"><span class="tag">補償</span><h3>自動車保険</h3><p>万が一のときも安心。お客様に合った補償プランをご提案します。</p></div>
-<div class="card"><span class="tag">定額</span><h3>サブスクリプション</h3><p>月々定額でお車に乗れるプラン。維持費の見通しが立てやすく、乗り換えも自由です。</p></div>
-<a class="card" href="#" data-open-order id="orderCard"><span class="tag">注文販売</span><h3>受注購入</h3><p>ご希望の車種・カラー・オプションで注文販売を承ります。納期・価格はスタッフとご相談ください。</p><span class="go">受注購入を相談する →</span></a>
-<div class="card"><span class="tag">サポート</span><h3>アフターサポート</h3><p>ご購入後のご相談からメンテナンスまで、長く安心してお乗りいただける体制を整えています。</p></div>
-</div>
-</section>
-
-<section id="store">
-<p class="kicker">STORE</p>
-<h2 class="sec">店舗・アクセス</h2>
-<div class="info-grid">
-<div class="panel"><h3>CPM MOBILITY 本店</h3><p>Car Parking Multiplayer 2 内の店舗です。ご来店の際は、ゲーム内チャット／DMでスタッフへお声がけください。集合場所はスタッフと相談して決めます。</p></div>
-<div class="panel"><h3>カタログ請求</h3><p>気になる車種のカタログをご希望の方は、申込フォームから車種名を入れてスタッフへ送ってください。詳細とあわせてご案内します。</p><p><a href="#" data-open-contact="catalog">カタログを請求する →</a></p></div>
-</div>
 </section>
 
 </main>
@@ -318,7 +346,7 @@ dialog::backdrop{background:rgba(7,32,74,.6)}
 </a>
 <p>本ページは Car Parking Multiplayer 2 内で楽しむ趣味用の架空会社のホームページです。実在の企業・サービスとは関係ありません。実際の販売・予約・決済は行われません。料金等はすべてゲーム内通貨での取り決めです。</p>
 <nav class="footer-nav" aria-label="フッターメニュー">
-<a href="#" data-open-lineup>ラインナップ</a><a href="#service">サービス</a><a href="#pickup">フェア・キャンペーン</a><a href="#store">店舗・アクセス</a><a href="#" data-open-order>受注購入</a><a href="#" data-open-contact="catalog">カタログ請求</a><a href="#" data-open-contact="other">試乗・お問い合わせ</a>
+<a href="#" data-open-info="lineup">ラインアップ</a><a href="#" data-open-info="used">中古車</a><a href="#" data-open-info="service">サービス・整備</a><a href="#" data-open-info="campaign">キャンペーン</a><a href="#" data-open-info="store">店舗検索</a><a href="#" data-open-info="company">企業情報</a><a href="#" data-open-order>受注購入</a><a href="#" data-open-contact="catalog">カタログ請求</a><a href="#" data-open-contact="other">試乗・お問い合わせ</a>
 </nav>
 <div class="staff-area">
 <p>スタッフ用管理ページはこちらから</p>
@@ -328,52 +356,56 @@ dialog::backdrop{background:rgba(7,32,74,.6)}
 </footer>
 
 <dialog id="contactDialog" class="modal" aria-labelledby="contactTitle">
-<div class="modal-in">
-<button class="modal-x" id="contactClose" type="button" aria-label="閉じる">×</button>
-<h3 id="contactTitle">ご予約・お問い合わせ</h3>
-<p class="modal-sub" id="contactNote">下記フォームに必要事項をご入力ください。申込文が自動で生成されますので、コピーしてゲーム内チャット／DMでCPM MOBILITYスタッフへ送ってください。担当者より折り返しご連絡いたします。実名・電話番号・メールアドレスなど現実の個人情報は不要です。</p>
-<label class="flabel" for="purpose">ご用件</label>
-<select id="purpose">
-<option value="試乗・来店予約">試乗・来店予約</option>
-<option value="車検・点検予約">車検・点検予約</option>
-<option value="カタログ請求">カタログ請求</option>
-<option value="その他お問い合わせ">その他お問い合わせ</option>
+<div class="modal-head"><h3 id="contactTitle">📅 試乗・来店予約</h3><button class="modal-x" id="contactClose" type="button" aria-label="閉じる">×</button></div>
+<div class="modal-body">
+<p class="modal-sub" id="contactNote"></p>
+<label class="flabel" for="purpose">ご希望の用件<span class="req">*</span></label>
+<select id="purpose"></select>
+<label class="flabel" for="wantStore">ご希望店舗<span class="req">*</span></label>
+<select id="wantStore">
+<option value="CPMモビリティ 中央本店">CPMモビリティ 中央本店</option>
+<option value="CPMモビリティ ベイサイド店">CPMモビリティ ベイサイド店</option>
+<option value="CPMモビリティ ウエストヒル店">CPMモビリティ ウエストヒル店</option>
+<option value="CPMモビリティ ポートタウン店">CPMモビリティ ポートタウン店</option>
 </select>
-<label class="flabel" for="username">CPM2のユーザー名</label>
+<div class="row2">
+<div><label class="flabel" for="wantDate">ご希望日<span class="req">*</span></label><input type="date" id="wantDate"></div>
+<div><label class="flabel" for="wantTime">ご希望の時間帯</label><select id="wantTime">
+<option value="10:00〜12:00">10:00〜12:00</option>
+<option value="13:00〜15:00">13:00〜15:00</option>
+<option value="15:00〜17:30">15:00〜17:30</option>
+</select></div>
+</div>
+<label class="flabel" for="username">CPM2ユーザー名<span class="req">*</span></label>
 <input type="text" id="username" maxlength="30" placeholder="例：MarisaChan" autocomplete="off">
 <label class="flabel" for="wantCar">希望車種（任意）</label>
 <input type="text" id="wantCar" maxlength="40" placeholder="例：BMW M6クーペ（未定でも可）" autocomplete="off">
-<div class="row2">
-<div><label class="flabel" for="wantDate">希望日</label><input type="date" id="wantDate"></div>
-<div><label class="flabel" for="wantTime">希望時刻</label><select id="wantTime"></select></div>
-</div>
-<label class="flabel" for="memo">ご要望・メッセージ（任意）</label>
-<input type="text" id="memo" maxlength="80" placeholder="例：集合は21時ごろ希望">
-<label class="flabel" for="applyText">申込文（自動生成）</label>
-<textarea id="applyText" readonly aria-label="ご予約・お問い合わせの申込文"></textarea>
-<button class="copybtn" id="copyBtn" type="button">申込文をコピーする</button>
+<label class="flabel" for="memo">ご要望・メモ（任意）</label>
+<textarea id="memo" maxlength="200" placeholder="気になる車種やご質問などがあればご記入ください"></textarea>
+<p class="copy-guide">送信ボタンを押すと申込文がコピーされます。ゲーム内チャット／DMでCPM MOBILITYスタッフへ送ってください。実名・電話番号・メールアドレスなど現実の個人情報は不要です。</p>
+<details class="apply-preview"><summary>申込文のプレビュー</summary>
+<textarea id="applyText" readonly aria-label="ご予約・お問い合わせの申込文" style="margin-top:10px"></textarea>
+</details>
+<button class="submitbtn" id="copyBtn" type="button">予約を送信する</button>
 <p class="copied" id="copiedMsg" role="status"></p>
+<div class="booking-success" id="bookingSuccess" hidden>
+<div class="ok-ic" aria-hidden="true">✓</div>
+<h4>ご予約を受け付けました</h4>
+<p>お問い合わせありがとうございます。<br>申込文をコピーしましたので、ゲーム内チャット／DMでCPM MOBILITYスタッフへ送ってください。担当店舗より折り返しご連絡いたします。</p>
+<button class="submitbtn" id="bookingSuccessClose" type="button">閉じる</button>
+</div>
 </div>
 </dialog>
 
-<dialog id="lineupDialog" class="modal" aria-labelledby="lineupTitle">
-<div class="modal-in">
-<button class="modal-x" id="lineupClose" type="button" aria-label="閉じる">×</button>
-<div class="soon">
-<span class="soon-badge">準備中</span>
-<h3 id="lineupTitle">ラインアップ</h3>
-<p>現在ラインナップは準備中です。公開までもうしばらくお待ちください。</p>
-<p>気になる車種やご希望があれば、試乗・来店予約／お問い合わせからスタッフへご相談ください。</p>
-<button class="copybtn" id="lineupToContact" type="button">試乗・来店予約／お問い合わせ</button>
-</div>
-</div>
+<dialog id="infoDialog" class="modal modal-wide" aria-labelledby="infoTitle">
+<div class="modal-head"><h3 id="infoTitle"></h3><button class="modal-x" id="infoClose" type="button" aria-label="閉じる">×</button></div>
+<div class="modal-body" id="infoBody"></div>
 </dialog>
 
 
 <dialog id="orderDialog" class="modal" aria-labelledby="orderTitle">
-<div class="modal-in">
-<button class="modal-x" id="orderClose" type="button" aria-label="閉じる">×</button>
-<h3 id="orderTitle">受注購入のご相談</h3>
+<div class="modal-head"><h3 id="orderTitle">受注購入のご相談</h3><button class="modal-x" id="orderClose" type="button" aria-label="閉じる">×</button></div>
+<div class="modal-body">
 <p class="modal-sub" id="orderNote">ご希望の車種・カラー・オプションをお聞きして、受注購入（注文販売）のご相談を承ります。納期・価格は仕様により変わるため、スタッフと相談のうえ決めます。申込文をコピーしてゲーム内チャット／DMでスタッフへ送ってください。実名・電話番号・メールアドレスなど現実の個人情報は不要です。</p>
 <label class="flabel" for="orderUsername">CPM2のユーザー名</label>
 <input type="text" id="orderUsername" maxlength="30" placeholder="例：MarisaChan" autocomplete="off">
@@ -389,7 +421,7 @@ dialog::backdrop{background:rgba(7,32,74,.6)}
 <input type="text" id="orderMemo" maxlength="80" placeholder="例：納期の目安を知りたい">
 <label class="flabel" for="orderText">申込文（自動生成）</label>
 <textarea id="orderText" readonly aria-label="受注購入の申込文"></textarea>
-<button class="copybtn" id="orderCopyBtn" type="button">申込文をコピーする</button>
+<button class="submitbtn" id="orderCopyBtn" type="button">申込文をコピーする</button>
 <p class="copied" id="orderCopiedMsg" role="status"></p>
 </div>
 </dialog>
@@ -464,9 +496,9 @@ customFields: [],
 hp: {
 lineupVisible: false,
 campaignVisible: true,
-campaignTitle: "新車購入検討中の方には、抽選で1名様に20万円分の外観オプションをプレゼント！",
+campaignTitle: "今なら新車購入検討で抽選で1名様に20万円があたる！",
 campaignNote: "（装着しなかった場合のみ現金でのお渡しです）",
-purposes: ["試乗・来店予約", "車検・点検予約", "カタログ請求", "その他お問い合わせ"],
+purposes: ["試乗予約", "購入相談・お見積り", "車検・点検", "カタログ請求", "自動車保険のご相談", "その他のお問い合わせ"],
 contactNote: "下記フォームに必要事項をご入力ください。申込文が自動で生成されますので、コピーしてゲーム内チャット／DMでCPM MOBILITYスタッフへ送ってください。担当者より折り返しご連絡いたします。実名・電話番号・メールアドレスなど現実の個人情報は不要です。",
 orderVisible: true,
 orderNote: "ご希望の車種・カラー・オプションをお聞きして、受注購入（注文販売）のご相談を承ります。納期・価格は仕様により変わるため、スタッフと相談のうえ決めます。申込文をコピーしてゲーム内チャット／DMでスタッフへ送ってください。実名・電話番号・メールアドレスなど現実の個人情報は不要です。"
@@ -622,10 +654,19 @@ seenPurpose[name] = true;
 purposes.push(name);
 });
 if(!purposes.length) purposes = DEFAULT_CONFIG.hp.purposes.slice();
+var OLD_PURPOSE_SETS = [
+["試乗・来店予約","車検・点検予約","カタログ請求","その他お問い合わせ"],
+["試乗予約","車検・点検","カタログ請求","その他・お問い合わせ"]
+];
+OLD_PURPOSE_SETS.forEach(function(oldSet){
+if(purposes.length === oldSet.length && purposes.every(function(v,i){ return v === oldSet[i]; })){
+purposes = DEFAULT_CONFIG.hp.purposes.slice();
+}
+});
 var hp = {
 lineupVisible: rawHp.lineupVisible === true,
 campaignVisible: rawHp.campaignVisible !== false,
-campaignTitle: cleanStr(rawHp.campaignTitle,120) || DEFAULT_CONFIG.hp.campaignTitle,
+campaignTitle: (function(v){ return (!v || v === "新車購入検討中の方には、抽選で1名様に20万円分の外観オプションをプレゼント！") ? DEFAULT_CONFIG.hp.campaignTitle : v; })(cleanStr(rawHp.campaignTitle,120)),
 campaignNote: cleanStr(rawHp.campaignNote,200),
 purposes: purposes,
 contactNote: cleanStr(rawHp.contactNote,500) || DEFAULT_CONFIG.hp.contactNote,
@@ -648,7 +689,8 @@ updatedAt: cleanStr(agr.updatedAt,40)
 }
 function visibleCars(){ return CARS.filter(function(c){ return c.status !== "hidden"; });}
 
-var DEFAULT_HERO_SRC = document.getElementById("heroImg").src;
+var DEFAULT_HERO_SRC = "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80";
+document.getElementById("heroImg").src = DEFAULT_HERO_SRC;
 document.getElementById("campaignImg").src = DEFAULT_HERO_SRC;
 function applyConfig(raw){
 var cfg = sanitizeClientConfig(raw);
@@ -782,11 +824,6 @@ fleetEl.appendChild(b);
 /* --- HP設定（管理画面）の反映 --- */
 function applyHp(){
 var hp = (CONFIG && CONFIG.hp) || DEFAULT_CONFIG.hp;
-var lineupSec = $("lineup");
-if(lineupSec){
-lineupSec.hidden = !hp.lineupVisible;
-if(hp.lineupVisible) renderLineup();
-}
 var banner = $("campaignHero");
 if(banner) banner.style.display = hp.campaignVisible ? "" : "none";
 $("campaignTitle").textContent = hp.campaignTitle;
@@ -821,9 +858,10 @@ var car = $("wantCar").value.trim();
 var lines = [
 "【CPM MOBILITY ご予約・お問い合わせ】",
 "ご用件：" + $("purpose").value,
+"ご希望の店舗：" + ($("wantStore").value || "（未選択）"),
+"希望日時：" + fmtDateJP($("wantDate").value) + " " + ($("wantTime").value || "時間帯未定"),
 "ユーザー名：" + (name || "（未入力）"),
-"希望車種：" + (car || "未定"),
-"希望日時：" + fmtDateJP($("wantDate").value) + " " + ($("wantTime").value || "時刻未定")
+"希望車種：" + (car || "未定")
 ];
 var memo = $("memo").value.trim();
 if(memo) lines.push("メモ：" + memo);
@@ -841,7 +879,23 @@ if(navigator.clipboard && navigator.clipboard.writeText){
 navigator.clipboard.writeText(ta.value).then(done, fallback);
 }else{ fallback(); }
 }
-$("copyBtn").addEventListener("click", function(){ copyTextFrom($("applyText"), $("copiedMsg")); });
+$("copyBtn").addEventListener("click", function(){
+updateApplyText();
+var missing = [];
+if(!$("purpose").value) missing.push(["ご用件", "purpose"]);
+if(!$("wantStore").value) missing.push(["ご希望の店舗", "wantStore"]);
+if(!$("wantDate").value) missing.push(["ご希望日", "wantDate"]);
+if(!$("username").value.trim()) missing.push(["CPM2ユーザー名", "username"]);
+if(missing.length){
+$("copiedMsg").textContent = "未入力の必須項目があります：" + missing.map(function(m){ return m[0]; }).join("、");
+$(missing[0][1]).focus();
+return;
+}
+copyTextFrom($("applyText"), $("copiedMsg"));
+$("bookingSuccess").hidden = false;
+$("bookingSuccess").scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+$("bookingSuccessClose").addEventListener("click", function(){ closeModal(contactDialog); });
 function updateOrderText(){
 var lines = [
 "【CPM MOBILITY 受注購入のご相談】",
@@ -867,7 +921,7 @@ $("username").value = this.value;
 try{ localStorage.setItem(USER_STORAGE_KEY, JSON.stringify({ username: this.value.trim() })); }catch(e){}
 updateApplyText();
 });
-["purpose","username","wantCar","wantDate","wantTime","memo"].forEach(function(id){
+["purpose","wantStore","username","wantCar","wantDate","wantTime","memo"].forEach(function(id){
 $(id).addEventListener("input", updateApplyText);
 $(id).addEventListener("change", updateApplyText);
 });
@@ -876,79 +930,165 @@ $("orderUsername").value = this.value;
 try{ localStorage.setItem(USER_STORAGE_KEY, JSON.stringify({ username: this.value.trim() })); }catch(e){}
 updateOrderText();
 });
-(function initTimes(){
-var sel = $("wantTime");
-var o = document.createElement("option");
-o.value = ""; o.textContent = "時刻未定";
-sel.appendChild(o);
-for(var h = 0; h < 24; h++){
-[0,30].forEach(function(m){
-var t = pad(h) + ":" + pad(m);
-var op = document.createElement("option");
-op.value = t; op.textContent = t;
-sel.appendChild(op);
-});
-}
+(function initForm(){
+var d = new Date();
+d.setDate(d.getDate() + 1);
+$("wantDate").value = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 try{
 var saved = JSON.parse(localStorage.getItem(USER_STORAGE_KEY) || "null");
 if(saved && saved.username){ $("username").value = saved.username; $("orderUsername").value = saved.username; }
 }catch(e){}
 })();
 
-/* --- ご予約・お問い合わせ／ラインアップ ポップアップ --- */
+/* --- ポップアップ（予約／情報／受注購入） --- */
 var contactDialog = $("contactDialog");
-var lineupDialog = $("lineupDialog");
+var infoDialog = $("infoDialog");
+var orderDialog = $("orderDialog");
+var ALL_MODALS = [contactDialog, infoDialog, orderDialog];
 function openModal(d){
+ALL_MODALS.forEach(function(m){ if(m !== d && m.open) closeModal(m); });
 if(d.open) return;
 if(d.showModal) d.showModal(); else d.setAttribute("open","");
 }
 function closeModal(d){
 if(d.close) d.close(); else d.removeAttribute("open");
 }
-var PURPOSE_KEYWORD = { trial: "試乗", service: "車検", catalog: "カタログ", other: "その他" };
-function openContact(entry){
+var PURPOSE_KEYWORD = { trial: "試乗", purchase: "購入相談", service: "車検", catalog: "カタログ", insurance: "保険", other: "その他" };
+function openContact(entry, store, note){
 var hp = (CONFIG && CONFIG.hp) || DEFAULT_CONFIG.hp;
 var kw = PURPOSE_KEYWORD[entry];
 var match = null;
 hp.purposes.forEach(function(name){ if(!match && kw && name.indexOf(kw) !== -1) match = name; });
 $("purpose").value = match || hp.purposes[0];
+if(store) $("wantStore").value = store;
+if(note !== undefined) $("memo").value = note;
+$("bookingSuccess").hidden = true;
+$("copiedMsg").textContent = "";
 updateApplyText();
-closeModal(lineupDialog);
 openModal(contactDialog);
 $("purpose").focus();
 }
 Array.prototype.forEach.call(document.querySelectorAll("[data-open-contact]"), function(a){
 a.addEventListener("click", function(e){
 e.preventDefault();
-openContact(a.getAttribute("data-open-contact"));
+var entry = a.getAttribute("data-open-contact");
+openContact(entry, null, entry === "purchase" ? "キャンペーン応募：新車購入検討で抽選1名様に20万円プレゼント" : undefined);
 });
 });
-Array.prototype.forEach.call(document.querySelectorAll("[data-open-lineup]"), function(a){
-a.addEventListener("click", function(e){
-e.preventDefault();
-var hp = (CONFIG && CONFIG.hp) || DEFAULT_CONFIG.hp;
-if(hp.lineupVisible && $("lineup")){
-$("lineup").scrollIntoView({ behavior:"smooth" });
-}else{
-openModal(lineupDialog);
-$("lineupToContact").focus();
-}
-});
-});
-var orderDialog = $("orderDialog");
-Array.prototype.forEach.call(document.querySelectorAll("[data-open-order]"), function(a){
-a.addEventListener("click", function(e){
-e.preventDefault();
+function openOrder(){
 updateOrderText();
 openModal(orderDialog);
 $("orderCar").focus();
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-open-order]"), function(a){
+a.addEventListener("click", function(e){
+e.preventDefault();
+openOrder();
 });
+});
+function popCard(act, tag, title, body, go){
+return '<button type="button" class="pop-card" data-act="' + act + '">' +
+(tag ? '<span class="tag">' + tag + '</span>' : '') +
+'<h4>' + title + '</h4><p>' + body + '</p>' +
+(go ? '<span class="go">' + go + ' →</span>' : '') + '</button>';
+}
+var INFO_BUILDERS = {
+lineup: function(hp){
+if(!hp.lineupVisible){
+return { title: "ラインアップ", html:
+'<div class="soon"><span class="soon-badge">準備中</span>' +
+'<p>現在ラインナップは準備中です。公開までもうしばらくお待ちください。</p>' +
+'<p>気になる車種やご希望があれば、試乗・来店予約／お問い合わせからスタッフへご相談ください。</p>' +
+'<button class="submitbtn" type="button" data-act="contact:trial">試乗・来店予約／お問い合わせ</button></div>' };
+}
+return { title: "ラインアップ", html:
+'<p class="pop-lead">販売車両のご紹介です。価格・在庫状況の詳細はスタッフへお問い合わせください。カードを押すと予約フォームにその車種が入ります。</p>' +
+'<div class="fleet" id="fleet"></div>', after: renderLineup };
+},
+used: function(hp){
+return { title: "中古車", html:
+'<div class="soon"><span class="soon-badge">在庫なし</span>' +
+'<p>現在、中古車の在庫はございません。</p>' +
+'<p>ご希望の車種・カラー・オプションで注文販売（受注購入）も承っています。お気軽にご相談ください。</p>' +
+(hp.orderVisible ? '<button class="submitbtn" type="button" data-act="order">受注購入を相談する</button>' : '') +
+'<button class="submitbtn" type="button" data-act="contact:other" style="margin-top:12px">お問い合わせ</button></div>' };
+},
+service: function(hp){
+var html = '<p class="pop-lead">買ったあともずっと、安心のトータルサポート。経験豊富なプロスタッフがお客様のカーライフを支えます。</p><div class="pop-cards">' +
+popCard("contact:service", "整備", "車検・定期点検", "定期点検から車検まで、プロスタッフが確かな技術でお車のコンディションを守ります。", "車検・点検を予約する") +
+popCard("contact:insurance", "補償", "自動車保険", "万が一のときも安心。お客様に合った補償プランをご提案します。", "保険について相談する") +
+popCard("contact:other", "定額", "サブスクリプション", "月々定額でお車に乗れるプラン。維持費の見通しが立てやすく、乗り換えも自由です。", "サブスクについて相談する") +
+popCard("contact:other", "サポート", "アフターサポート", "ご購入後のご相談からメンテナンスまで、長く安心してお乗りいただける体制を整えています。", "サポートに相談する");
+if(hp.orderVisible) html += popCard("order", "注文販売", "受注購入", "ご希望の車種・カラー・オプションで注文販売を承ります。納期・価格はスタッフとご相談ください。", "受注購入を相談する");
+html += '</div>';
+return { title: "サービス・整備", html: html };
+},
+store: function(){
+var stores = [
+["CPMモビリティ 中央本店", "ショールームと整備工場を併設した本店です。試乗・車検・点検のご相談はこちらへ。"],
+["CPMモビリティ ベイサイド店", "海沿いのショールームです。車両のご相談・カタログ請求はこちらへ。"],
+["CPMモビリティ ウエストヒル店", "ゆっくり車両をご覧いただける店舗です。イベント開催時はこちらが会場です。"],
+["CPMモビリティ ポートタウン店", "港町の店舗です。受注購入やアフターサポートのご相談はこちらへ。"]
+];
+var html = '<p class="pop-lead">いずれも Car Parking Multiplayer 2 内の店舗です。ご来店の際は予約フォームからお申し込みのうえ、ゲーム内チャット／DMでスタッフへお声がけください。集合場所はスタッフと相談して決めます。</p><div class="pop-cards">' +
+stores.map(function(s){
+return popCard("store:" + s[0], "店舗", s[0], s[1], "この店舗で予約する");
+}).join("") + '</div>';
+return { title: "店舗検索", html: html };
+},
+campaign: function(hp){
+var html = '<div class="pop-cards">';
+if(hp.campaignVisible){
+html += popCard("contact:purchase", "SPECIAL CAMPAIGN", escapeHtml(hp.campaignTitle), "対象：新車購入検討・見積り・試乗予約。20万円分の外観オプションをプレゼント（装着しなかった場合のみ現金でのお渡しです）", "キャンペーンに応募・相談する");
+}
+html += popCard("contact:trial", "期間限定イベント", "新型EV・ハイブリッド試乗フェア", "静粛性とスムーズな加速を店頭でご体感ください。ご試乗でオリジナルグッズをプレゼント。", "試乗を予約する") +
+popCard("info:lineup", "相談会", "お車選び相談会", "用途やご予算に合った一台を、スタッフがご提案します。", "ラインアップを見る") +
+popCard("info:service", "SAFETY &amp; TRUST", "トータルサポート", "車検・定期点検から自動車保険、サブスクリプションまで、買ったあともずっと安心。", "サービスを見る") +
+'</div>';
+return { title: "おすすめフェア・キャンペーン", html: html };
+},
+company: function(){
+return { title: "企業情報", html:
+'<table class="company-table">' +
+'<tr><th>社名</th><td>CPM MOBILITY（シーピーエム モビリティ）</td></tr>' +
+'<tr><th>事業内容</th><td>新車販売・受注購入（注文販売）<br>サービス・整備（車検・定期点検）<br>自動車保険・サブスクリプション<br>アフターサポート</td></tr>' +
+'<tr><th>店舗</th><td>CPMモビリティ 中央本店／ベイサイド店／ウエストヒル店／ポートタウン店</td></tr>' +
+'<tr><th>沿革</th><td>旧「NOVA MOTORS」から社名変更・経営刷新し、CPM MOBILITYとして再出発しました。カーリース事業は終了しています。</td></tr>' +
+'<tr><th>備考</th><td>本ページは Car Parking Multiplayer 2 内で楽しむ趣味用の架空会社のホームページです。実在の企業・サービスとは関係ありません。料金等はすべてゲーム内通貨での取り決めです。</td></tr>' +
+'</table>' };
+}
+};
+function openInfo(kind){
+var hp = (CONFIG && CONFIG.hp) || DEFAULT_CONFIG.hp;
+var built = INFO_BUILDERS[kind](hp);
+$("infoTitle").textContent = built.title;
+$("infoBody").innerHTML = built.html;
+openModal(infoDialog);
+if(built.after) built.after();
+$("infoClose").focus();
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-open-info]"), function(a){
+a.addEventListener("click", function(e){
+e.preventDefault();
+openInfo(a.getAttribute("data-open-info"));
+});
+});
+$("infoBody").addEventListener("click", function(e){
+var el = e.target.closest ? e.target.closest("[data-act]") : null;
+if(!el) return;
+var act = el.getAttribute("data-act");
+var sep = act.indexOf(":");
+var kind = sep === -1 ? act : act.slice(0, sep);
+var arg = sep === -1 ? "" : act.slice(sep + 1);
+if(kind === "contact") openContact(arg, null, arg === "purchase" ? "キャンペーン応募：新車購入検討で抽選1名様に20万円プレゼント" : undefined);
+else if(kind === "order") openOrder();
+else if(kind === "info") openInfo(arg);
+else if(kind === "store") openContact("trial", arg);
 });
 $("orderClose").addEventListener("click", function(){ closeModal(orderDialog); });
 $("contactClose").addEventListener("click", function(){ closeModal(contactDialog); });
-$("lineupClose").addEventListener("click", function(){ closeModal(lineupDialog); });
-$("lineupToContact").addEventListener("click", function(){ openContact("trial"); });
-[contactDialog, lineupDialog, orderDialog].forEach(function(d){
+$("infoClose").addEventListener("click", function(){ closeModal(infoDialog); });
+ALL_MODALS.forEach(function(d){
 d.addEventListener("click", function(e){ if(e.target === d) closeModal(d); });
 });
 
