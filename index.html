@@ -235,6 +235,48 @@ dialog::backdrop{background:rgba(7,32,74,.62);backdrop-filter:blur(3px)}
 .company-table{width:100%;border-collapse:collapse;font-size:14.5px}
 .company-table th,.company-table td{border-bottom:1px solid var(--line);padding:13px 10px;text-align:left;vertical-align:top}
 .company-table th{width:32%;color:var(--blue-d);font-weight:900;white-space:nowrap}
+
+/* v1.06 スマホ表示バランス修正 */
+.campaign-body{display:block}
+.campaign-meta span{min-width:0}
+.modal .row2{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+.modal .row2>*{min-width:0}
+.modal input,.modal select,.modal textarea{min-width:0;max-width:100%;font-size:16px}
+@media (max-width:560px){
+.wrap{padding:0 16px}
+section{padding:40px 0 8px}
+.campaign-body{padding:24px 20px 26px}
+.campaign-badges{gap:8px;margin-bottom:14px}
+.campaign-body .tag{font-size:11px;padding:4px 12px}
+.campaign-body h3{font-size:21px;line-height:1.45;margin-bottom:12px}
+.campaign-body .campaign-lead{font-size:13.5px;line-height:1.75;margin-bottom:12px}
+.campaign-meta{flex-direction:column;gap:4px;font-size:12.5px;line-height:1.6}
+.campaign-note-static{font-size:12.5px;line-height:1.65}
+.campaign-cta{margin-top:16px;align-items:stretch}
+.campaign-cta .go{text-align:center;padding:13px 16px;font-size:14.5px;border-radius:14px}
+.campaign-cta small{text-align:center}
+.modal{width:calc(100vw - 20px);max-height:92svh}
+.modal-head{padding:14px 16px}
+.modal-head h3{font-size:17px}
+.modal-head .modal-x{width:36px;height:36px}
+.modal-body{padding:18px 16px 22px}
+.modal-sub{font-size:13px;line-height:1.7;margin-bottom:4px}
+.modal .flabel{font-size:13.5px;margin:15px 0 6px}
+.modal input[type=text],.modal input[type=date],.modal select{min-height:48px;padding:10px 12px}
+.modal textarea{min-height:88px;padding:10px 12px}
+.modal .row2{gap:10px}
+.submitbtn{min-height:52px;font-size:15.5px;margin-top:18px}
+.copy-guide{font-size:12.5px;padding:11px 13px}
+.pop-card{padding:15px 16px}
+.pop-card h4{font-size:15.5px}
+.pop-card p{font-size:13px}
+.tile{padding:20px 8px 18px;font-size:14px}
+.tile-ic{width:60px;height:60px}
+.slide-in{padding:48px 16px 76px}
+.slide h1,.slide h2{font-size:30px}
+.slide p{font-size:14.5px}
+.cta,.cta-sub{min-height:50px;font-size:15px;padding:12px 24px}
+}
 </style>
 </head>
 <body>
@@ -758,7 +800,7 @@ function openLightbox(car, index){
 lightboxState = { images:car.images || [], index:index || 0, name:car.name };
 showLightbox();
 var d = $("lightbox");
-if(d.showModal) d.showModal(); else d.setAttribute("open","");
+if(d.showModal) d.showModal(); else d.setAttribute("open",""); d.scrollTop=0;
 }
 function showLightbox(){
 var imgs = lightboxState.images;
@@ -948,7 +990,7 @@ var ALL_MODALS = [contactDialog, infoDialog, orderDialog];
 function openModal(d){
 ALL_MODALS.forEach(function(m){ if(m !== d && m.open) closeModal(m); });
 if(d.open) return;
-if(d.showModal) d.showModal(); else d.setAttribute("open","");
+if(d.showModal) d.showModal(); else d.setAttribute("open",""); d.scrollTop=0;
 }
 function closeModal(d){
 if(d.close) d.close(); else d.removeAttribute("open");
@@ -966,7 +1008,7 @@ $("bookingSuccess").hidden = true;
 $("copiedMsg").textContent = "";
 updateApplyText();
 openModal(contactDialog);
-$("purpose").focus();
+$("purpose").focus({preventScroll:true});
 }
 Array.prototype.forEach.call(document.querySelectorAll("[data-open-contact]"), function(a){
 a.addEventListener("click", function(e){
@@ -978,7 +1020,7 @@ openContact(entry, null, entry === "purchase" ? "キャンペーン応募：新�
 function openOrder(){
 updateOrderText();
 openModal(orderDialog);
-$("orderCar").focus();
+$("orderCar").focus({preventScroll:true});
 }
 Array.prototype.forEach.call(document.querySelectorAll("[data-open-order]"), function(a){
 a.addEventListener("click", function(e){
@@ -1065,7 +1107,7 @@ $("infoTitle").textContent = built.title;
 $("infoBody").innerHTML = built.html;
 openModal(infoDialog);
 if(built.after) built.after();
-$("infoClose").focus();
+$("infoClose").focus({preventScroll:true});
 }
 Array.prototype.forEach.call(document.querySelectorAll("[data-open-info]"), function(a){
 a.addEventListener("click", function(e){
